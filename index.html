@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIFA World Cup 2026 - Panini Sticker Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9917;</text></svg>" />
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel" data-presets="react">
+    const { useState, useEffect, useMemo } = React;
+
+const StickerTracker = () => {
+  const stickers = [
+    { id: '00', name: 'Panini Logo', country: 'Special', type: 'foil' },
+    { id: 'FWC1', name: 'Official Emblem', country: 'Special', type: 'foil' },
+    { id: 'FWC2', name: 'Official Emblem', country: 'Special', type: 'foil' },
+    { id: 'FWC3', name: 'Official Mascots', country: 'Special', type: 'foil' },
+    { id: 'FWC4', name: 'Official Slogan', country: 'Special', type: 'foil' },
+    { id: 'FWC5', name: 'Official Ball', country: 'Special', type: 'foil' },
+    { id: 'FWC6', name: 'Host Countries & Cities', country: 'Special', type: 'foil' },
+    { id: 'FWC7', name: 'Host Countries & Cities', country: 'Special', type: 'foil' },
+    { id: 'FWC8', name: 'Host Countries & Cities', country: 'Special', type: 'foil' },
+    { id: 'FWC9', name: 'Italy 1934 - FIFA Museum', country: 'Special', type: 'foil' },
+    { id: 'FWC10', name: 'Uruguay 1950 - FIFA Museum', country: 'Special', type: 'foil' },
+    { id: 'FWC11', name: 'West Germany 1954 - FIFA Museum', country: 'Special', type: 'foil' },
+    { id: 'FWC12', name: 'Brazil 1962 - FIFA Museum', country: 'Special', type: 'foil' },
+    { id: 'FWC13', name: 'West Germany 1974 - FIFA Museum', country: 'Special', type: 'foil' },
+    { id: 'FWC14', name: 'Argentina 1986 - FIFA Museum', country: 'Special', type: 'foil' },
+    { id: 'FWC15', name: 'Brazil 1994 - FIFA Museum', country: 'Special', type: 'foil' },
+    { id: 'FWC16', name: 'Brazil 2002 - FIFA Museum', country: 'Special', type: 'foil' },
+    { id: 'FWC17', name: 'Italy 2006 - FIFA Museum', country: 'Special', type: 'foil' },
+    { id: 'FWC18', name: 'Germany 2014 - FIFA Museum', country: 'Special', type: 'foil' },
+    { id: 'FWC19', name: 'Argentina 2022 - FIFA Museum', country: 'Special', type: 'foil' },
+    { id: 'MEX1', name: 'Team Logo - Mexico', country: 'Mexico', type: 'foil' },
+    { id: 'MEX2', name: 'Luis Malagón', country: 'Mexico' },
+    { id: 'MEX3', name: 'Johan Vasquez', country: 'Mexico' },
+    { id: 'MEX4', name: 'Jorge Sánchez', country: 'Mexico' },
+    { id: 'MEX5', name: 'Cesar Montes', country: 'Mexico' },
+    { id: 'MEX6', name: 'Jesus Gallardo', country: 'Mexico' },
+    { id: 'MEX7', name: 'Israel Reyes', country: 'Mexico' },
+    { id: 'MEX8', name: 'Diego Lainez', country: 'Mexico' },
+    { id: 'MEX9', name: 'Carlos Rodriguez', country: 'Mexico' },
+    { id: 'MEX10', name: 'Edson Alvarez', country: 'Mexico' },
+    { id: 'MEX11', name: 'Orbelin Pineda', country: 'Mexico' },
+    { id: 'MEX12', name: 'Marcel Ruiz', country: 'Mexico' },
+    { id: 'MEX13', name: 'Team Photo - Mexico', country: 'Mexico' },
+    { id: 'MEX14', name: 'Érick Sánchez', country: 'Mexico' },
+    { id: 'MEX15', name: 'Hirving Lozano', country: 'Mexico' },
+    { id: 'MEX16', name: 'Santiago Giménez', country: 'Mexico' },
+    { id: 'MEX17', name: 'Raúl Jiménez', country: 'Mexico' },
+    { id: 'MEX18', name: 'Alexis Vega', country: 'Mexico' },
+    { id: 'MEX19', name: 'Roberto Alvarado', country: 'Mexico' },
+    { id: 'MEX20', name: 'Cesar Huerta', country: 'Mexico' },
+    { id: 'RSA1', name: 'Team Logo - South Africa', country: 'South Africa', type: 'foil' },
+    { id: 'RSA2', name: 'Ronwen Williams', country: 'South Africa' },
+    { id: 'RSA3', name: 'Sipho Chaine', country: 'South Africa' },
+    { id: 'RSA4', name: 'Aubrey Modiba', country: 'South Africa' },
+    { id: 'RSA5', name: 'Samukele Kabini', country: 'South Africa' },
+    { id: 'RSA6', name: 'Mbekezeli Mbokazi', country: 'South Africa' },
+    { id: 'RSA7', name: 'Khulumani Ndamane', country: 'South Africa' },
+    { id: 'RSA8', name: 'Siyabonga Ngezana', country: 'South Africa' },
+    { id: 'RSA9', name: 'Khuliso Mudau', country: 'South Africa' },
+    { id: 'RSA10', name: 'Nkosinathi Sibisi', country: 'South Africa' },
+    { id: 'RSA11', name: 'Teboho Mokoena', country: 'South Africa' },
+    { id: 'RSA12', name: 'Thalente Mbatha', country: 'South Africa' },
+    { id: 'RSA13', name: 'Team Photo - South Africa', country: 'South Africa' },
+    { id: 'RSA14', name: 'Bathasi Aubaas', country: 'South Africa' },
+    { id: 'RSA15', name: 'Yaya Sithole', country: 'South Africa' },
+    { id: 'RSA16', name: 'Sipho Mbule', country: 'South Africa' },
+    { id: 'RSA17', name: 'Lyle Foster', country: 'South Africa' },
+    { id: 'RSA18', name: 'Iqraam Rayners', country: 'South Africa' },
+    { id: 'RSA19', name: 'Mohau Nkota', country: 'South Africa' },
+    { id: 'RSA20', name: 'Oswin Appollis', country: 'South Africa' },
+    { id: 'KOR1', name: 'Team Logo - South Korea', country: 'South Korea', type: 'foil' },
+    { id: 'KOR2', name: 'Hyeon-woo Jo', country: 'South Korea' },
+    { id: 'KOR3', name: 'Seung-Gyu Kim', country: 'South Korea' },
+    { id: 'KOR4', name: 'Min-jae Kim', country: 'South Korea' },
+    { id: 'KOR5', name: 'Yu-min Cho', country: 'South Korea' },
+    { id: 'KOR6', name: 'Young-woo Seol', country: 'South Korea' },
+    { id: 'KOR7', name: 'Han-beom Lee', country: 'South Korea' },
+    { id: 'KOR8', name: 'Tae-seok Lee', country: 'South Korea' },
+    { id: 'KOR9', name: 'Myung-jae Lee', country: 'South Korea' },
+    { id: 'KOR10', name: 'Jae-sung Lee', country: 'South Korea' },
+    { id: 'KOR11', name: 'In-beom Hwang', country: 'South Korea' },
+    { id: 'KOR12', name: 'Kang-in Lee', country: 'South Korea' },
+    { id: 'KOR13', name: 'Team Photo - South Korea', country: 'South Korea' },
+    { id: 'KOR14', name: 'Seung-ho Paik', country: 'South Korea' },
+    { id: 'KOR15', name: 'Jens Castrop', country: 'South Korea' },
+    { id: 'KOR16', name: 'Dongg-yeong Lee', country: 'South Korea' },
+    { id: 'KOR17', name: 'Gue-sung Cho', country: 'South Korea' },
+    { id: 'KOR18', name: 'Heung-min Son', country: 'South Korea' },
+    { id: 'KOR19', name: 'Hee-chan Hwang', country: 'South Korea' },
+    { id: 'KOR20', name: 'Hyeon-Gyu Oh', country: 'South Korea' },
+    { id: 'CZE1', name: 'Team Logo - Czechia', country: 'Czechia', type: 'foil' },
+    { id: 'CZE2', name: 'Matej Kovar', country: 'Czechia' },
+    { id: 'CZE3', name: 'Jindrich Stanek', country: 'Czechia' },
+    { id: 'CZE4', name: 'Ladislav Krejci', country: 'Czechia' },
+    { id: 'CZE5', name: 'Vladimir Coufal', country: 'Czechia' },
+    { id: 'CZE6', name: 'Jaroslav Zeleny', country: 'Czechia' },
+    { id: 'CZE7', name: 'Tomas Holes', country: 'Czechia' },
+    { id: 'CZE8', name: 'David Zima', country: 'Czechia' },
+    { id: 'CZE9', name: 'Michal Sadilek', country: 'Czechia' },
+    { id: 'CZE10', name: 'Lukas Provod', country: 'Czechia' },
+    { id: 'CZE11', name: 'Lukas Cerv', country: 'Czechia' },
+    { id: 'CZE12', name: 'Tomas Soucek', country: 'Czechia' },
+    { id: 'CZE13', name: 'Team Photo - Czechia', country: 'Czechia' },
+    { id: 'CZE14', name: 'Pavel Sulc', country: 'Czechia' },
+    { id: 'CZE15', name: 'Matej Vydra', country: 'Czechia' },
+    { id: 'CZE16', name: 'Vasil Kusej', country: 'Czechia' },
+    { id: 'CZE17', name: 'Tomas Chory', country: 'Czechia' },
+    { id: 'CZE18', name: 'Vaclav Cerny', country: 'Czechia' },
+    { id: 'CZE19', name: 'Adam Hlozek', country: 'Czechia' },
+    { id: 'CZE20', name: 'Patrik Schick', country: 'Czechia' },
+    { id: 'CAN1', name: 'Team Logo - Canada', country: 'Canada', type: 'foil' },
+    { id: 'CAN2', name: 'Dayne St.Clair', country: 'Canada' },
+    { id: 'CAN3', name: 'Alphonso Davies', country: 'Canada' },
+    { id: 'CAN4', name: 'Alistair Johnston', country: 'Canada' },
+    { id: 'CAN5', name: 'Samuel Adekugbe', country: 'Canada' },
+    { id: 'CAN6', name: 'Riche Larvea', country: 'Canada' },
+    { id: 'CAN7', name: 'Derek Cornelius', country: 'Canada' },
+    { id: 'CAN8', name: 'Moïse Bombito', country: 'Canada' },
+    { id: 'CAN9', name: 'Kamal Miller', country: 'Canada' },
+    { id: 'CAN10', name: 'Stephen Eustáquio', country: 'Canada' },
+    { id: 'CAN11', name: 'Ismaël Koné', country: 'Canada' },
+    { id: 'CAN12', name: 'Jonathan Osorio', country: 'Canada' },
+    { id: 'CAN13', name: 'Team Photo - Canada', country: 'Canada' },
+    { id: 'CAN14', name: 'Jacob Shaffelburg', country: 'Canada' },
+    { id: 'CAN15', name: 'Mathieu Choinière', country: 'Canada' },
+    { id: 'CAN16', name: 'Niko Sigur', country: 'Canada' },
+    { id: 'CAN17', name: 'Tajon Buchanan', country: 'Canada' },
+    { id: 'CAN18', name: 'Liam Millar', country: 'Canada' },
+    { id: 'CAN19', name: 'Cyle Larin', country: 'Canada' },
+    { id: 'CAN20', name: 'Jonathan David', country: 'Canada' },
+    { id: 'BIH1', name: 'Team Logo - Bosnia and Herzegovina', country: 'Bosnia and Herzegovina', type: 'foil' },
+    { id: 'BIH2', name: 'Nikola Vasilj', country: 'Bosnia and Herzegovina' },
+    { id: 'BIH3', name: 'Amer Dedic', country: 'Bosnia and Herzegovina' },
+    { id: 'BIH4', name: 'Sead Kolasinac', country: 'Bosnia and Herzegovina' },
+    { id: 'BIH5', name: 'Tarik Muharemovic', country: 'Bosnia and Herzegovina' },
+    { id: 'BIH6', name: 'Nihad Mujakic', country: 'Bosnia and Herzegovina' },
+    { id: 'BIH7', name: 'Nikola Katic', country: 'Bosnia and Herzegovina' },
+    { id: 'BIH8', name: 'Amir Hadziahmetovic', country: 'Bosnia and Herzegovina' },
+    { id: 'BIH9', name: 'Benjamin Tahirovic', country: 'Bosnia and Herzegovina' },
+    { id: 'BIH10', name: 'Armin Gigovic', country: 'Bosnia and Herzegovina' },
+    { id: 'BIH11', name: 'Ivan Sunjic', country: 'Bosnia and Herzegovina' },
+    { id: 'BIH12', name: 'Ivan Basic', country: 'Bosnia and Herzegovina' },
+    { id: 'BIH13', name: 'Team Photo - Bosnia and Herzegovina', country: 'Bosnia and Herzegovina' },
+    { id: 'BIH14', name: 'Dzenis Burnic', country: 'Bosnia and Herzegovina' },
+    { id: 'BIH15', name: 'Esmir Bajraktarevic', country: 'Bosnia and Herzegovina' },
+    { id: 'BIH16', name: 'Amar Memic', country: 'Bosnia and Herzegovina' },
+    { id: 'BIH17', name: 'Ermedin Demirovic', country: 'Bosnia and Herzegovina' },
+    { id: 'BIH18', name: 'Edin Dzeko', country: 'Bosnia and Herzegovina' },
+    { id: 'BIH19', name: 'Samed Bazdar', country: 'Bosnia and Herzegovina' },
+    { id: 'BIH20', name: 'Haris Tabakovic', country: 'Bosnia and Herzegovina' },
+    { id: 'QAT1', name: 'Team Logo - Qatar', country: 'Qatar', type: 'foil' },
+    { id: 'QAT2', name: 'Meshaal Barsham', country: 'Qatar' },
+    { id: 'QAT3', name: 'Sultan Albrake', country: 'Qatar' },
+    { id: 'QAT4', name: 'Lucas Mendes', country: 'Qatar' },
+    { id: 'QAT5', name: 'Homam Ahmed', country: 'Qatar' },
+    { id: 'QAT6', name: 'Boualem Khoukhi', country: 'Qatar' },
+    { id: 'QAT7', name: 'Pedro Miguel', country: 'Qatar' },
+    { id: 'QAT8', name: 'Tarek Salman', country: 'Qatar' },
+    { id: 'QAT9', name: 'Mohamed Al-Mannai', country: 'Qatar' },
+    { id: 'QAT10', name: 'Karim Boudiaf', country: 'Qatar' },
+    { id: 'QAT11', name: 'Assim Madibo', country: 'Qatar' },
+    { id: 'QAT12', name: 'Ahmed Fatehi', country: 'Qatar' },
+    { id: 'QAT13', name: 'Team Photo - Qatar', country: 'Qatar' },
+    { id: 'QAT14', name: 'Mohammed Waad', country: 'Qatar' },
+    { id: 'QAT15', name: 'Abdulaziz Hatem', country: 'Qatar' },
+    { id: 'QAT16', name: 'Hassan Al-Haydos', country: 'Qatar' },
+    { id: 'QAT17', name: 'Edmilson Junior', country: 'Qatar' },
+    { id: 'QAT18', name: 'Akram Hassan Afif', country: 'Qatar' },
+    { id: 'QAT19', name: 'Ahmed Al Ganehi', country: 'Qatar' },
+    { id: 'QAT20', name: 'Almoez Ali', country: 'Qatar' },
+    { id: 'SUI1', name: 'Team Logo - Switzerland', country: 'Switzerland', type: 'foil' },
+    { id: 'SUI2', name: 'Gregor Kobel', country: 'Switzerland' },
+    { id: 'SUI3', name: 'Yvon Mvogo', country: 'Switzerland' },
+    { id: 'SUI4', name: 'Manuel Akanji', country: 'Switzerland' },
+    { id: 'SUI5', name: 'Ricardo Rodriguez', country: 'Switzerland' },
+    { id: 'SUI6', name: 'Nico Elvedi', country: 'Switzerland' },
+    { id: 'SUI7', name: 'Aurèle Amenda', country: 'Switzerland' },
+    { id: 'SUI8', name: 'Silvan Widmer', country: 'Switzerland' },
+    { id: 'SWI9', name: 'Granit Xhaka', country: 'Switzerland' },
+    { id: 'SUI10', name: 'Denis Zakaria', country: 'Switzerland' },
+    { id: 'SUI11', name: 'Remo Freuler', country: 'Switzerland' },
+    { id: 'SUI12', name: 'Fabian Rieder', country: 'Switzerland' },
+    { id: 'SUI13', name: 'Team Photo - Switzerland', country: 'Switzerland' },
+    { id: 'SUI14', name: 'Ardon Jashari', country: 'Switzerland' },
+    { id: 'SUI15', name: 'Johan Manzambi', country: 'Switzerland' },
+    { id: 'SUI16', name: 'Michel Aebischer', country: 'Switzerland' },
+    { id: 'SUI17', name: 'Breel Embolo', country: 'Switzerland' },
+    { id: 'SUI18', name: 'Ruben Vargas', country: 'Switzerland' },
+    { id: 'SUI19', name: 'Dan Ndoye', country: 'Switzerland' },
+    { id: 'SWI20', name: 'Zeki Amdouni', country: 'Switzerland' },
+    { id: 'BRA1', name: 'Team Logo - Brazil', country: 'Brazil', type: 'foil' },
+    { id: 'BRA2', name: 'Alisson', country: 'Brazil' },
+    { id: 'BRA3', name: 'Bento', country: 'Brazil' },
+    { id: 'BRA4', name: 'Marquinhos', country: 'Brazil' },
+    { id: 'BRA5', name: 'Éder Militão', country: 'Brazil' },
+    { id: 'BRA6', name: 'Gabriel Magalhães', country: 'Brazil' },
+    { id: 'BRA7', name: 'Danilo', country: 'Brazil' },
+    { id: 'BRA8', name: 'Wesley', country: 'Brazil' },
+    { id: 'BRA9', name: 'Lucas Paquetá', country: 'Brazil' },
+    { id: 'BRA10', name: 'Casemiro', country: 'Brazil' },
+    { id: 'BRA11', name: 'Bruno Guimarães', country: 'Brazil' },
+    { id: 'BRA12', name: 'Luiz Henrique', country: 'Brazil' },
+    { id: 'BRA13', name: 'Team Photo - Brazil', country: 'Brazil' },
+    { id: 'BRA14', name: 'Vinicius Júnior', country: 'Brazil' },
+    { id: 'BRA15', name: 'Rodrygo', country: 'Brazil' },
+    { id: 'BRA16', name: 'João Pedro', country: 'Brazil' },
+    { id: 'BRA17', name: 'Matheus Cunha', country: 'Brazil' },
+    { id: 'BRA18', name: 'Gabriel Martinelli', country: 'Brazil' },
+    { id: 'BRA19', name: 'Raphinha', country: 'Brazil' },
+    { id: 'BRA20', name: 'Estévão', country: 'Brazil' },
+    { id: 'MAR1', name: 'Team Logo - Morocco', country: 'Morocco', type: 'foil' },
+    { id: 'MAR2', name: 'Yassine Bounou', country: 'Morocco' },
+    { id: 'MAR3', name: 'Munir El Kajoui', country: 'Morocco' },
+    { id: 'MAR4', name: 'Achraf Hakimi', country: 'Morocco' },
+    { id: 'MAR5', name: 'Noussair Mazraoui', country: 'Morocco' },
+    { id: 'MAR6', name: 'Nayef Aguerd', country: 'Morocco' },
+    { id: 'MAR7', name: 'Roman Saiss', country: 'Morocco' },
+    { id: 'MAR8', name: 'Jawad El Yamio', country: 'Morocco' },
+    { id: 'MAR9', name: 'Adam Masina', country: 'Morocco' },
+    { id: 'MAR10', name: 'Sofyan Amrabat', country: 'Morocco' },
+    { id: 'MAR11', name: 'Azzedine Ounahi', country: 'Morocco' },
+    { id: 'MAR12', name: 'Eliesse Ben Seghir', country: 'Morocco' },
+    { id: 'MAR13', name: 'Team Photo - Morocco', country: 'Morocco' },
+    { id: 'MAR14', name: 'Bilal El Khannouss', country: 'Morocco' },
+    { id: 'MAR15', name: 'Ismael Saibari', country: 'Morocco' },
+    { id: 'MAR16', name: 'Youssef En-Nesyri', country: 'Morocco' },
+    { id: 'MAR17', name: 'Abde Ezzalzouli', country: 'Morocco' },
+    { id: 'MAR18', name: 'Soufiane Rahimi', country: 'Morocco' },
+    { id: 'MAR19', name: 'Brahim Diaz', country: 'Morocco' },
+    { id: 'MAR20', name: 'Ayoub El Kaabi', country: 'Morocco' },
+    { id: 'HAI1', name: 'Team Logo - Haiti', country: 'Haiti', type: 'foil' },
+    { id: 'HAI2', name: 'Johny Placide', country: 'Haiti' },
+    { id: 'HAI3', name: 'Carlens Arcus', country: 'Haiti' },
+    { id: 'HAI4', name: 'Martin Expérience', country: 'Haiti' },
+    { id: 'HAI5', name: 'Jean-Kevin Duverne', country: 'Haiti' },
+    { id: 'HAI6', name: 'Ricardo Adé', country: 'Haiti' },
+    { id: 'HAI7', name: 'Duke Lacroix', country: 'Haiti' },
+    { id: 'HAI8', name: 'Garven Metusala', country: 'Haiti' },
+    { id: 'HAI9', name: 'Hannes Delcroix', country: 'Haiti' },
+    { id: 'HAI10', name: 'Leverton Pierre', country: 'Haiti' },
+    { id: 'HAI11', name: 'Danley Jean Jacques', country: 'Haiti' },
+    { id: 'HAI12', name: 'Jean-Ricner Bellegarde', country: 'Haiti' },
+    { id: 'HAI13', name: 'Team Photo - Haiti', country: 'Haiti' },
+    { id: 'HAI14', name: 'Christopher Attys', country: 'Haiti' },
+    { id: 'HAI15', name: 'Derrick Etienne Jr', country: 'Haiti' },
+    { id: 'HAI16', name: 'Josue Casimir', country: 'Haiti' },
+    { id: 'HAI17', name: 'Ruben Providence', country: 'Haiti' },
+    { id: 'HAI18', name: 'Duckens Nazon', country: 'Haiti' },
+    { id: 'HAI19', name: 'Louicius Deedson', country: 'Haiti' },
+    { id: 'HAI20', name: 'Frantzdy Pierrot', country: 'Haiti' },
+    { id: 'SCO1', name: 'Team Logo - Scotland', country: 'Scotland', type: 'foil' },
+    { id: 'SCO2', name: 'Angus Gunn', country: 'Scotland' },
+    { id: 'SCO3', name: 'Jack Hendry', country: 'Scotland' },
+    { id: 'SCO4', name: 'Kieran Tierney', country: 'Scotland' },
+    { id: 'SCO5', name: 'Aaron Hickey', country: 'Scotland' },
+    { id: 'SCO6', name: 'Andrew Robertson', country: 'Scotland' },
+    { id: 'SCO7', name: 'Scott McKenna', country: 'Scotland' },
+    { id: 'SCO8', name: 'John Souttar', country: 'Scotland' },
+    { id: 'SCO9', name: 'Anthony Ralston', country: 'Scotland' },
+    { id: 'SCO10', name: 'Grant Hanley', country: 'Scotland' },
+    { id: 'SCO11', name: 'Scott McTominay', country: 'Scotland' },
+    { id: 'SCO12', name: 'Billy Gilmour', country: 'Scotland' },
+    { id: 'SCO13', name: 'Team Photo - Scotland', country: 'Scotland' },
+    { id: 'SCO14', name: 'Lewis Ferguson', country: 'Scotland' },
+    { id: 'SCO15', name: 'Ryan Christie', country: 'Scotland' },
+    { id: 'SCO16', name: 'Kenny McLean', country: 'Scotland' },
+    { id: 'SCO17', name: 'John McGinn', country: 'Scotland' },
+    { id: 'SCO18', name: 'Lyndon Dykes', country: 'Scotland' },
+    { id: 'SCO19', name: 'Che Adams', country: 'Scotland' },
+    { id: 'SCO20', name: 'Ben Gannon-Doak', country: 'Scotland' },
+    { id: 'USA1', name: 'Team Logo - USA', country: 'USA', type: 'foil' },
+    { id: 'USA2', name: 'Math Freese', country: 'USA' },
+    { id: 'USA3', name: 'Chris Richards', country: 'USA' },
+    { id: 'USA4', name: 'Tim Ream', country: 'USA' },
+    { id: 'USA5', name: 'Mark McKenzie', country: 'USA' },
+    { id: 'USA6', name: 'Alex Freeman', country: 'USA' },
+    { id: 'USA7', name: 'Antonee Robinson', country: 'USA' },
+    { id: 'USA8', name: 'Tyler Adams', country: 'USA' },
+    { id: 'USA9', name: 'Tanner Tessmann', country: 'USA' },
+    { id: 'USA10', name: 'Weston McKenny', country: 'USA' },
+    { id: 'USA11', name: 'Christian Roldan', country: 'USA' },
+    { id: 'USA12', name: 'Timothy Weah', country: 'USA' },
+    { id: 'USA13', name: 'Team Photo - USA', country: 'USA' },
+    { id: 'USA14', name: 'Diego Luna', country: 'USA' },
+    { id: 'USA15', name: 'Malik Tillman', country: 'USA' },
+    { id: 'USA16', name: 'Christian Pulisic', country: 'USA' },
+    { id: 'USA17', name: 'Brenden Aaronson', country: 'USA' },
+    { id: 'USA18', name: 'Ricardo Pepi', country: 'USA' },
+    { id: 'USA19', name: 'Haji Wright', country: 'USA' },
+    { id: 'USA20', name: 'Folarin Balogun', country: 'USA' },
+    { id: 'PAR1', name: 'Team Logo - Paraguay', country: 'Paraguay', type: 'foil' },
+    { id: 'PAR2', name: 'Roberto Fernandez', country: 'Paraguay' },
+    { id: 'PAR3', name: 'Orlando Gill', country: 'Paraguay' },
+    { id: 'PAR4', name: 'Gustavo Gomez', country: 'Paraguay' },
+    { id: 'PAR5', name: 'Fabián Balbuena', country: 'Paraguay' },
+    { id: 'PAR6', name: 'Juan José Cáceres', country: 'Paraguay' },
+    { id: 'PAR7', name: 'Omar Alderete', country: 'Paraguay' },
+    { id: 'PAR8', name: 'Junior Alonso', country: 'Paraguay' },
+    { id: 'PAR9', name: 'Mathías Villasanti', country: 'Paraguay' },
+    { id: 'PAR10', name: 'Diego Gomez', country: 'Paraguay' },
+    { id: 'PAR11', name: 'Damián Bobadilla', country: 'Paraguay' },
+    { id: 'PAR12', name: 'Andres Cubas', country: 'Paraguay' },
+    { id: 'PAR13', name: 'Team Photo - Paraguay', country: 'Paraguay' },
+    { id: 'PAR14', name: 'Matias Galarza Fonda', country: 'Paraguay' },
+    { id: 'PAR15', name: 'Julio Enciso', country: 'Paraguay' },
+    { id: 'PAR16', name: 'Alejandro Romero Gamarra', country: 'Paraguay' },
+    { id: 'PAR17', name: 'Miguel Almirón', country: 'Paraguay' },
+    { id: 'PAR18', name: 'Ramon Sosa', country: 'Paraguay' },
+    { id: 'PAR19', name: 'Angel Romero', country: 'Paraguay' },
+    { id: 'PAR20', name: 'Antonio Sanabria', country: 'Paraguay' },
+    { id: 'AUS1', name: 'Team Logo - Australia', country: 'Australia', type: 'foil' },
+    { id: 'AUS2', name: 'Mathew Ryan', country: 'Australia' },
+    { id: 'AUS3', name: 'Joe Gauci', country: 'Australia' },
+    { id: 'AUS4', name: 'Harry Souttar', country: 'Australia' },
+    { id: 'AUS5', name: 'Alessandro Circati', country: 'Australia' },
+    { id: 'AUS6', name: 'Jordan Bos', country: 'Australia' },
+    { id: 'AUS7', name: 'Aziz Behich', country: 'Australia' },
+    { id: 'AUS8', name: 'Cameron Burgess', country: 'Australia' },
+    { id: 'AUS9', name: 'Lewis Miller', country: 'Australia' },
+    { id: 'AUS10', name: 'Milos Degenek', country: 'Australia' },
+    { id: 'AUS11', name: 'Jackson Irvine', country: 'Australia' },
+    { id: 'AUS12', name: 'Riley McGree', country: 'Australia' },
+    { id: 'AUS13', name: 'Team Photo - Australia', country: 'Australia' },
+    { id: 'AUS14', name: 'Aiden O\'Neill', country: 'Australia' },
+    { id: 'AUS15', name: 'Connor Metcalfe', country: 'Australia' },
+    { id: 'AUS16', name: 'Patrick Yazbek', country: 'Australia' },
+    { id: 'AUS17', name: 'Craig Goodwin', country: 'Australia' },
+    { id: 'AUS18', name: 'Kusini Vengi', country: 'Australia' },
+    { id: 'AUS19', name: 'Nestory Irankunda', country: 'Australia' },
+    { id: 'AUS20', name: 'Mohamed Touré', country: 'Australia' },
+    { id: 'TUR1', name: 'Team Logo - Türkiye', country: 'Türkiye', type: 'foil' },
+    { id: 'TUR2', name: 'Ugurcan Cakir', country: 'Türkiye' },
+    { id: 'TUR3', name: 'Mert Muldur', country: 'Türkiye' },
+    { id: 'TUR4', name: 'Zeki Celik', country: 'Türkiye' },
+    { id: 'TUR5', name: 'Abdulkerim Bardakci', country: 'Türkiye' },
+    { id: 'TUR6', name: 'Caglar Soyuncu', country: 'Türkiye' },
+    { id: 'TUR7', name: 'Merih Demiral', country: 'Türkiye' },
+    { id: 'TUR8', name: 'Ferdi Kadioglu', country: 'Türkiye' },
+    { id: 'TUR9', name: 'Kaan Ayhan', country: 'Türkiye' },
+    { id: 'TUR10', name: 'Ismail Yuksek', country: 'Türkiye' },
+    { id: 'TUR11', name: 'Hakan Calhanoglu', country: 'Türkiye' },
+    { id: 'TUR12', name: 'Orkun Kokcu', country: 'Türkiye' },
+    { id: 'TUR13', name: 'Team Photo - Türkiye', country: 'Türkiye' },
+    { id: 'TUR14', name: 'Arda Guler', country: 'Türkiye' },
+    { id: 'TUR15', name: 'Irfan Can Kahveci', country: 'Türkiye' },
+    { id: 'TUR16', name: 'Yunus Akgun', country: 'Türkiye' },
+    { id: 'TUR17', name: 'Can Uzun', country: 'Türkiye' },
+    { id: 'TUR18', name: 'Baris Alper Yilmaz', country: 'Türkiye' },
+    { id: 'TUR19', name: 'Kerem Akturkoglu', country: 'Türkiye' },
+    { id: 'TUR20', name: 'Kenan Yildiz', country: 'Türkiye' },
+    { id: 'GER1', name: 'Team Logo - Germany', country: 'Germany', type: 'foil' },
+    { id: 'GER2', name: 'Marc-André ter Stegen', country: 'Germany' },
+    { id: 'GER3', name: 'Jonathan Tah', country: 'Germany' },
+    { id: 'GER4', name: 'David Raum', country: 'Germany' },
+    { id: 'GER5', name: 'Nico Schlotterbeck', country: 'Germany' },
+    { id: 'GER6', name: 'Antonio Rüdiger', country: 'Germany' },
+    { id: 'GER7', name: 'Waldemar Anton', country: 'Germany' },
+    { id: 'GER8', name: 'Ridle Baku', country: 'Germany' },
+    { id: 'GER9', name: 'Maximilian Mittelstadt', country: 'Germany' },
+    { id: 'GER10', name: 'Joshua Kimmich', country: 'Germany' },
+    { id: 'GER11', name: 'Florian Wirtz', country: 'Germany' },
+    { id: 'GER12', name: 'Felix Nmecha', country: 'Germany' },
+    { id: 'GER13', name: 'Team Photo - Germany', country: 'Germany' },
+    { id: 'GER14', name: 'Leon Goretzka', country: 'Germany' },
+    { id: 'GER15', name: 'Jamal Musiala', country: 'Germany' },
+    { id: 'GER16', name: 'Serge Gnabry', country: 'Germany' },
+    { id: 'GER17', name: 'Kai Havertz', country: 'Germany' },
+    { id: 'GER18', name: 'Leroy Sane', country: 'Germany' },
+    { id: 'GER19', name: 'Karim Adeyemi', country: 'Germany' },
+    { id: 'GER20', name: 'Nick Woltemade', country: 'Germany' },
+    { id: 'CUW1', name: 'Team Logo - Curaçao', country: 'Curaçao', type: 'foil' },
+    { id: 'CUW2', name: 'Eloy Room', country: 'Curaçao' },
+    { id: 'CUW3', name: 'Armando Obispo', country: 'Curaçao' },
+    { id: 'CUW4', name: 'Sherel Floranus', country: 'Curaçao' },
+    { id: 'CUW5', name: 'Jurien Gaari', country: 'Curaçao' },
+    { id: 'CUW6', name: 'Joshua Brenet', country: 'Curaçao' },
+    { id: 'CUW7', name: 'Roshon Van Eijma', country: 'Curaçao' },
+    { id: 'CUW8', name: 'Shurandy Sambo', country: 'Curaçao' },
+    { id: 'CUW9', name: 'Livano Comenencia', country: 'Curaçao' },
+    { id: 'CUW10', name: 'Godfried Roemeratoe', country: 'Curaçao' },
+    { id: 'CUW11', name: 'Juninho Bacuna', country: 'Curaçao' },
+    { id: 'CUW12', name: 'Leandro Bacuna', country: 'Curaçao' },
+    { id: 'CUW13', name: 'Team Photo - Curaçao', country: 'Curaçao' },
+    { id: 'CUW14', name: 'Tahith Chong', country: 'Curaçao' },
+    { id: 'CUW15', name: 'Kenji Gorre', country: 'Curaçao' },
+    { id: 'CUW16', name: 'Jearl Margaritha', country: 'Curaçao' },
+    { id: 'CUW17', name: 'Jurgen Locadia', country: 'Curaçao' },
+    { id: 'CUW18', name: 'Jeremy Antonisse', country: 'Curaçao' },
+    { id: 'CUW19', name: 'Gervane Kastaneer', country: 'Curaçao' },
+    { id: 'CUW20', name: 'Sontje Hansen', country: 'Curaçao' },
+    { id: 'CIV1', name: 'Team Logo - Ivory Coast', country: 'Ivory Coast', type: 'foil' },
+    { id: 'CIV2', name: 'Yahia Fofana', country: 'Ivory Coast' },
+    { id: 'CIV3', name: 'Ghislain Konan', country: 'Ivory Coast' },
+    { id: 'CIV4', name: 'Wilfried Singo', country: 'Ivory Coast' },
+    { id: 'CIV5', name: 'Odilon Kossounou', country: 'Ivory Coast' },
+    { id: 'CIV6', name: 'Evan Ndicka', country: 'Ivory Coast' },
+    { id: 'CIV7', name: 'Willy Boly', country: 'Ivory Coast' },
+    { id: 'CIV8', name: 'Emmanuel Agbadou', country: 'Ivory Coast' },
+    { id: 'CIV9', name: 'Ousmane Diomande', country: 'Ivory Coast' },
+    { id: 'CIV10', name: 'Franck Kessie', country: 'Ivory Coast' },
+    { id: 'CIV11', name: 'Seko Fofana', country: 'Ivory Coast' },
+    { id: 'CIV12', name: 'Ibrahim Sangare', country: 'Ivory Coast' },
+    { id: 'CIV13', name: 'Team Photo - Ivory Coast', country: 'Ivory Coast' },
+    { id: 'CIV14', name: 'Jean-Philippe Gbamin', country: 'Ivory Coast' },
+    { id: 'CIV15', name: 'Amad Diallo', country: 'Ivory Coast' },
+    { id: 'CIV16', name: 'Sébastien Haller', country: 'Ivory Coast' },
+    { id: 'CIV17', name: 'Simon Adingra', country: 'Ivory Coast' },
+    { id: 'CIV18', name: 'Yan Diomande', country: 'Ivory Coast' },
+    { id: 'CIV19', name: 'Evann Guessand', country: 'Ivory Coast' },
+    { id: 'CIV20', name: 'Oumar Diakite', country: 'Ivory Coast' },
+    { id: 'ECU1', name: 'Team Logo - Ecuador', country: 'Ecuador', type: 'foil' },
+    { id: 'ECU2', name: 'Hernán Galíndez', country: 'Ecuador' },
+    { id: 'ECU3', name: 'Gonzalo Valle', country: 'Ecuador' },
+    { id: 'ECU4', name: 'Piero Hincapié', country: 'Ecuador' },
+    { id: 'ECU5', name: 'Pervis Estupiñán', country: 'Ecuador' },
+    { id: 'ECU6', name: 'Willian Pacho', country: 'Ecuador' },
+    { id: 'ECU7', name: 'Ángelo Preciado', country: 'Ecuador' },
+    { id: 'ECU8', name: 'Joel Ordóñez', country: 'Ecuador' },
+    { id: 'ECU9', name: 'Moises Caicedo', country: 'Ecuador' },
+    { id: 'ECU10', name: 'Alan Franco', country: 'Ecuador' },
+    { id: 'ECU11', name: 'Kendry Paez', country: 'Ecuador' },
+    { id: 'ECU12', name: 'Pedro Vite', country: 'Ecuador' },
+    { id: 'ECU13', name: 'Team Photo - Ecuador', country: 'Ecuador' },
+    { id: 'ECU14', name: 'John Veboah', country: 'Ecuador' },
+    { id: 'ECU15', name: 'Leonardo Campana', country: 'Ecuador' },
+    { id: 'ECU16', name: 'Gonzalo Plata', country: 'Ecuador' },
+    { id: 'ECU17', name: 'Nilson Angulo', country: 'Ecuador' },
+    { id: 'ECU18', name: 'Alan Minda', country: 'Ecuador' },
+    { id: 'ECU19', name: 'Kevin Rodriguez', country: 'Ecuador' },
+    { id: 'ECU20', name: 'Enner Valencia', country: 'Ecuador' },
+    { id: 'NED1', name: 'Team Logo - Netherlands', country: 'Netherlands', type: 'foil' },
+    { id: 'NED2', name: 'Bart Verbruggen', country: 'Netherlands' },
+    { id: 'NED3', name: 'Virgil van Dijk', country: 'Netherlands' },
+    { id: 'NED4', name: 'Micky van de Ven', country: 'Netherlands' },
+    { id: 'NED5', name: 'Jurrien Timber', country: 'Netherlands' },
+    { id: 'NED6', name: 'Denzel Dumfries', country: 'Netherlands' },
+    { id: 'NED7', name: 'Nathan Aké', country: 'Netherlands' },
+    { id: 'NED8', name: 'Jeremie Frimpong', country: 'Netherlands' },
+    { id: 'NED9', name: 'Jan Paul van Hecke', country: 'Netherlands' },
+    { id: 'NED10', name: 'Tijjani Reijnders', country: 'Netherlands' },
+    { id: 'NED11', name: 'Ryan Gravenberch', country: 'Netherlands' },
+    { id: 'NED12', name: 'Teun Koopmeiners', country: 'Netherlands' },
+    { id: 'NED13', name: 'Team Photo - Netherlands', country: 'Netherlands' },
+    { id: 'NED14', name: 'Frenkie de Jong', country: 'Netherlands' },
+    { id: 'NED15', name: 'Xavi Simons', country: 'Netherlands' },
+    { id: 'NED16', name: 'Justin Kluivert', country: 'Netherlands' },
+    { id: 'NED17', name: 'Memphis Depay', country: 'Netherlands' },
+    { id: 'NED18', name: 'Donyell Malen', country: 'Netherlands' },
+    { id: 'NED19', name: 'Wout Weghorst', country: 'Netherlands' },
+    { id: 'NED20', name: 'Cody Gakpo', country: 'Netherlands' },
+    { id: 'JPN1', name: 'Team Logo - Japan', country: 'Japan', type: 'foil' },
+    { id: 'JPN2', name: 'Zion Suzuki', country: 'Japan' },
+    { id: 'JPN3', name: 'Henry Heroki Mochizuki', country: 'Japan' },
+    { id: 'JPN4', name: 'Ayumu Seko', country: 'Japan' },
+    { id: 'JPN5', name: 'Junnosuke Suzuki', country: 'Japan' },
+    { id: 'JPN6', name: 'Shogo Taniguchi', country: 'Japan' },
+    { id: 'JPN7', name: 'Tsuyoshi Watanabe', country: 'Japan' },
+    { id: 'JPN8', name: 'Kaishu Sano', country: 'Japan' },
+    { id: 'JPN9', name: 'Yuki Soma', country: 'Japan' },
+    { id: 'JPN10', name: 'Ao Tanaka', country: 'Japan' },
+    { id: 'JPN11', name: 'Daichi Kamada', country: 'Japan' },
+    { id: 'JPN12', name: 'Takefusa Kubo', country: 'Japan' },
+    { id: 'JPN13', name: 'Team Photo - Japan', country: 'Japan' },
+    { id: 'JPN14', name: 'Ritsu Doan', country: 'Japan' },
+    { id: 'JPN15', name: 'Keito Nakamura', country: 'Japan' },
+    { id: 'JPN16', name: 'Takumi Minamino', country: 'Japan' },
+    { id: 'JPN17', name: 'Shuto Machino', country: 'Japan' },
+    { id: 'JPN18', name: 'Junya Ito', country: 'Japan' },
+    { id: 'JPN19', name: 'Koki Ogawa', country: 'Japan' },
+    { id: 'JPN20', name: 'Ayase Ueda', country: 'Japan' },
+    { id: 'SWE1', name: 'Team Logo - Sweden', country: 'Sweden', type: 'foil' },
+    { id: 'SWE2', name: 'Victor Johansson', country: 'Sweden' },
+    { id: 'SWE3', name: 'Isak Hien', country: 'Sweden' },
+    { id: 'SWE4', name: 'Gabriel Gudmundsson', country: 'Sweden' },
+    { id: 'SWE5', name: 'Emil Holm', country: 'Sweden' },
+    { id: 'SWE6', name: 'Victor Nilsson Lindelöf', country: 'Sweden' },
+    { id: 'SWE7', name: 'Gustaf Lagerbielke', country: 'Sweden' },
+    { id: 'SWE8', name: 'Lucas Bergvall', country: 'Sweden' },
+    { id: 'SWE9', name: 'Hugo Larsson', country: 'Sweden' },
+    { id: 'SWE10', name: 'Jesper Karlström', country: 'Sweden' },
+    { id: 'SWE11', name: 'Yasin Ayari', country: 'Sweden' },
+    { id: 'SWE12', name: 'Mattias Svanberg', country: 'Sweden' },
+    { id: 'SWE13', name: 'Team Photo - Sweden', country: 'Sweden' },
+    { id: 'SWE14', name: 'Daniel Svensson', country: 'Sweden' },
+    { id: 'SWE15', name: 'Ken Sema', country: 'Sweden' },
+    { id: 'SWE16', name: 'Roony Bardghji', country: 'Sweden' },
+    { id: 'SWE17', name: 'Dejan Kulusevski', country: 'Sweden' },
+    { id: 'SWE18', name: 'Anthony Elanga', country: 'Sweden' },
+    { id: 'SWE19', name: 'Alexander Isak', country: 'Sweden' },
+    { id: 'SWE20', name: 'Viktor Gyökeres', country: 'Sweden' },
+    { id: 'TUN1', name: 'Team Logo - Tunisia', country: 'Tunisia', type: 'foil' },
+    { id: 'TUN2', name: 'Bechir Ben Said', country: 'Tunisia' },
+    { id: 'TUN3', name: 'Aymen Dahmen', country: 'Tunisia' },
+    { id: 'TUN4', name: 'Yan Valery', country: 'Tunisia' },
+    { id: 'TUN5', name: 'Montassar Talbi', country: 'Tunisia' },
+    { id: 'TUN6', name: 'Yassine Meriah', country: 'Tunisia' },
+    { id: 'TUN7', name: 'Ali Abdi', country: 'Tunisia' },
+    { id: 'TUN8', name: 'Dylan Bronn', country: 'Tunisia' },
+    { id: 'TUN9', name: 'Ellyes Skhiri', country: 'Tunisia' },
+    { id: 'TUN10', name: 'Aissa Laidouni', country: 'Tunisia' },
+    { id: 'TUN11', name: 'Ferjani Sassi', country: 'Tunisia' },
+    { id: 'TUN12', name: 'Mohamed Ali Ben Romdhane', country: 'Tunisia' },
+    { id: 'TUN13', name: 'Team Photo - Tunisia', country: 'Tunisia' },
+    { id: 'TUN14', name: 'Hannibal Mejbri', country: 'Tunisia' },
+    { id: 'TUN15', name: 'Elias Achouri', country: 'Tunisia' },
+    { id: 'TUN16', name: 'Elias Saad', country: 'Tunisia' },
+    { id: 'TUN17', name: 'Hazem Mastouri', country: 'Tunisia' },
+    { id: 'TUN18', name: 'Ismael Gharbi', country: 'Tunisia' },
+    { id: 'TUN19', name: 'Sayfallah Ltaief', country: 'Tunisia' },
+    { id: 'TUN20', name: 'Naim Sliti', country: 'Tunisia' },
+    { id: 'BEL1', name: 'Team Logo - Belgium', country: 'Belgium', type: 'foil' },
+    { id: 'BEL2', name: 'Thibaut Courtois', country: 'Belgium' },
+    { id: 'BEL3', name: 'Arthur Theate', country: 'Belgium' },
+    { id: 'BEL4', name: 'Timothy Castagne', country: 'Belgium' },
+    { id: 'BEL5', name: 'Zeno Debast', country: 'Belgium' },
+    { id: 'BEL6', name: 'Brandon Mechele', country: 'Belgium' },
+    { id: 'BEL7', name: 'Maxim De Cuyper', country: 'Belgium' },
+    { id: 'BEL8', name: 'Thomas Meunier', country: 'Belgium' },
+    { id: 'BEL9', name: 'Youri Tielemans', country: 'Belgium' },
+    { id: 'BEL10', name: 'Amadou Onana', country: 'Belgium' },
+    { id: 'BEL11', name: 'Nicolas Raskin', country: 'Belgium' },
+    { id: 'BEL12', name: 'Alexis Saelemaekers', country: 'Belgium' },
+    { id: 'BEL13', name: 'Team Photo - Belgium', country: 'Belgium' },
+    { id: 'BEL14', name: 'Hans Vanaken', country: 'Belgium' },
+    { id: 'BEL15', name: 'Kevin De Bruyne', country: 'Belgium' },
+    { id: 'BEL16', name: 'Jérémy Doku', country: 'Belgium' },
+    { id: 'BEL17', name: 'Charles De Ketelaere', country: 'Belgium' },
+    { id: 'BEL18', name: 'Leandro Trossard', country: 'Belgium' },
+    { id: 'BEL19', name: 'Loïs Openda', country: 'Belgium' },
+    { id: 'BEL20', name: 'Romelu Lukaku', country: 'Belgium' },
+    { id: 'EGY1', name: 'Team Logo - Egypt', country: 'Egypt', type: 'foil' },
+    { id: 'EGY2', name: 'Mohamed El Shenawy', country: 'Egypt' },
+    { id: 'EGY3', name: 'Mohamed Hany', country: 'Egypt' },
+    { id: 'EGY4', name: 'Mohamed Hamdy', country: 'Egypt' },
+    { id: 'EGY5', name: 'Yasser Ibrahim', country: 'Egypt' },
+    { id: 'EGY6', name: 'Khaled Sobhi', country: 'Egypt' },
+    { id: 'EGY7', name: 'Ramy Rabia', country: 'Egypt' },
+    { id: 'EGY8', name: 'Hossam Abdelmaguid', country: 'Egypt' },
+    { id: 'EGY9', name: 'Ahmed Fatouh', country: 'Egypt' },
+    { id: 'EGY10', name: 'Marwan Attia', country: 'Egypt' },
+    { id: 'EGY11', name: 'Zizo', country: 'Egypt' },
+    { id: 'EGY12', name: 'Hamdy Fathy', country: 'Egypt' },
+    { id: 'EGY13', name: 'Team Photo - Egypt', country: 'Egypt' },
+    { id: 'EGY14', name: 'Mohamed Lasheen', country: 'Egypt' },
+    { id: 'EGY15', name: 'Emam Ashour', country: 'Egypt' },
+    { id: 'EGY16', name: 'Osama Faisal', country: 'Egypt' },
+    { id: 'EGY17', name: 'Mohamed Salah', country: 'Egypt' },
+    { id: 'EGY18', name: 'Mostafa Mohamed', country: 'Egypt' },
+    { id: 'EGY19', name: 'Trezeguet', country: 'Egypt' },
+    { id: 'EGY20', name: 'Omar Marmoush', country: 'Egypt' },
+    { id: 'IRN1', name: 'Team Logo - Iran', country: 'Iran', type: 'foil' },
+    { id: 'IRN2', name: 'Alireza Beiranvand', country: 'Iran' },
+    { id: 'IRN3', name: 'Morteza Pouraliganji', country: 'Iran' },
+    { id: 'IRN4', name: 'Ehsan Hajsafi', country: 'Iran' },
+    { id: 'IRN5', name: 'Milad Mohammadi', country: 'Iran' },
+    { id: 'IRN6', name: 'Shojae Khalilzadeh', country: 'Iran' },
+    { id: 'IRN7', name: 'Ramin Rezaeian', country: 'Iran' },
+    { id: 'IRN8', name: 'Hossein Kanaani', country: 'Iran' },
+    { id: 'IRN9', name: 'Sadegh Moharrami', country: 'Iran' },
+    { id: 'IRN10', name: 'Saleh Hardani', country: 'Iran' },
+    { id: 'IRN11', name: 'Saeed Ezatolahi', country: 'Iran' },
+    { id: 'IRN12', name: 'Saman Ghoddos', country: 'Iran' },
+    { id: 'IRN13', name: 'Team Photo - Iran', country: 'Iran' },
+    { id: 'IRN14', name: 'Omid Noorafkan', country: 'Iran' },
+    { id: 'IRN15', name: 'Roozbeh Cheshmi', country: 'Iran' },
+    { id: 'IRN16', name: 'Mohammad Mohebi', country: 'Iran' },
+    { id: 'IRN17', name: 'Sardar Azmoun', country: 'Iran' },
+    { id: 'IRN18', name: 'Mehdi Taremi', country: 'Iran' },
+    { id: 'IRN19', name: 'Alireza Jahanbakhsh', country: 'Iran' },
+    { id: 'IRN20', name: 'Ali Gholizadeh', country: 'Iran' },
+    { id: 'NZL1', name: 'Team Logo - New Zealand', country: 'New Zealand', type: 'foil' },
+    { id: 'NZL2', name: 'Max Crocombe Payne', country: 'New Zealand' },
+    { id: 'NZL3', name: 'Alex Paulsen', country: 'New Zealand' },
+    { id: 'NZL4', name: 'Michael Boxall', country: 'New Zealand' },
+    { id: 'NZL5', name: 'Liberato Cacace', country: 'New Zealand' },
+    { id: 'NZL6', name: 'Tim Payne', country: 'New Zealand' },
+    { id: 'NZL7', name: 'Tyler Bindon', country: 'New Zealand' },
+    { id: 'NZL8', name: 'Francis de Vries', country: 'New Zealand' },
+    { id: 'NZL9', name: 'Finn Surman', country: 'New Zealand' },
+    { id: 'NZL10', name: 'Joe Bell', country: 'New Zealand' },
+    { id: 'NZL11', name: 'Sarpreet Singh', country: 'New Zealand' },
+    { id: 'NZL12', name: 'Ryan Thomas', country: 'New Zealand' },
+    { id: 'NZL13', name: 'Team Photo - New Zealand', country: 'New Zealand' },
+    { id: 'NZL14', name: 'Matthew Garbett', country: 'New Zealand' },
+    { id: 'NZL15', name: 'Marko Stamenić', country: 'New Zealand' },
+    { id: 'NZL16', name: 'Ben Old', country: 'New Zealand' },
+    { id: 'NZL17', name: 'Chris Wood', country: 'New Zealand' },
+    { id: 'NZL18', name: 'Elijah Just', country: 'New Zealand' },
+    { id: 'NZL19', name: 'Callum McCowatt', country: 'New Zealand' },
+    { id: 'NZL20', name: 'Kosta Barbarouses', country: 'New Zealand' },
+    { id: 'ESP1', name: 'Team Logo - Spain', country: 'Spain', type: 'foil' },
+    { id: 'ESP2', name: 'Unai Simon', country: 'Spain' },
+    { id: 'ESP3', name: 'Robin Le Normand', country: 'Spain' },
+    { id: 'ESP4', name: 'Aymeric Laporte', country: 'Spain' },
+    { id: 'ESP5', name: 'Dean Huijsen', country: 'Spain' },
+    { id: 'ESP6', name: 'Pedro Porro', country: 'Spain' },
+    { id: 'ESP7', name: 'Dani Carvajal', country: 'Spain' },
+    { id: 'ESP8', name: 'Marc Cucurella', country: 'Spain' },
+    { id: 'ESP9', name: 'Martín Zubimendi', country: 'Spain' },
+    { id: 'ESP10', name: 'Rodri', country: 'Spain' },
+    { id: 'ESP11', name: 'Pedri', country: 'Spain' },
+    { id: 'ESP12', name: 'Fabian Ruiz', country: 'Spain' },
+    { id: 'ESP13', name: 'Team Photo - Spain', country: 'Spain' },
+    { id: 'ESP14', name: 'Mikel Merino', country: 'Spain' },
+    { id: 'ESP15', name: 'Lamine Yamal', country: 'Spain' },
+    { id: 'ESP16', name: 'Dani Olmo', country: 'Spain' },
+    { id: 'ESP17', name: 'Nico Williams', country: 'Spain' },
+    { id: 'ESP18', name: 'Ferran Torres', country: 'Spain' },
+    { id: 'ESP19', name: 'Álvaro Morata', country: 'Spain' },
+    { id: 'ESP20', name: 'Mikel Oyarzabal', country: 'Spain' },
+    { id: 'CPV1', name: 'Team Logo - Cape Verde', country: 'Cape Verde', type: 'foil' },
+    { id: 'CPV2', name: 'Vozinha', country: 'Cape Verde' },
+    { id: 'CPV3', name: 'Logan Costa', country: 'Cape Verde' },
+    { id: 'CPV4', name: 'Pico', country: 'Cape Verde' },
+    { id: 'CPV5', name: 'Diney', country: 'Cape Verde' },
+    { id: 'CPV6', name: 'Steven Moreira', country: 'Cape Verde' },
+    { id: 'CPV7', name: 'Wagner Pina', country: 'Cape Verde' },
+    { id: 'CPV8', name: 'Joao Paulo', country: 'Cape Verde' },
+    { id: 'CPV9', name: 'Yannick Semedo', country: 'Cape Verde' },
+    { id: 'CPV10', name: 'Kevin Pina', country: 'Cape Verde' },
+    { id: 'CPV11', name: 'Patrick Andrade', country: 'Cape Verde' },
+    { id: 'CPV12', name: 'Jamiro Monteiro', country: 'Cape Verde' },
+    { id: 'CPV13', name: 'Team Photo - Cape Verde', country: 'Cape Verde' },
+    { id: 'CPV14', name: 'Deroy Duarte', country: 'Cape Verde' },
+    { id: 'CPV15', name: 'Garry Rodrigues', country: 'Cape Verde' },
+    { id: 'CPV16', name: 'Jovane Cabral', country: 'Cape Verde' },
+    { id: 'CPV17', name: 'Ryan Mendes', country: 'Cape Verde' },
+    { id: 'CPV18', name: 'Dailon Livramento', country: 'Cape Verde' },
+    { id: 'CPV19', name: 'Willy Semedo', country: 'Cape Verde' },
+    { id: 'CPV20', name: 'Bebe', country: 'Cape Verde' },
+    { id: 'KSA1', name: 'Team Logo - Saudi Arabia', country: 'Saudi Arabia', type: 'foil' },
+    { id: 'KSA2', name: 'Nawaf Alaqidi', country: 'Saudi Arabia' },
+    { id: 'KSA3', name: 'Abdulrahman Al-Sanbi', country: 'Saudi Arabia' },
+    { id: 'KSA4', name: 'Saud Abdulhamid', country: 'Saudi Arabia' },
+    { id: 'KSA5', name: 'Nawaf Bouwashl', country: 'Saudi Arabia' },
+    { id: 'KSA6', name: 'Jihad Thakri', country: 'Saudi Arabia' },
+    { id: 'KSA7', name: 'Moteb Al-Harbi', country: 'Saudi Arabia' },
+    { id: 'KSA8', name: 'Hassan Altambakti', country: 'Saudi Arabia' },
+    { id: 'KSA9', name: 'Musab Aljuwayr', country: 'Saudi Arabia' },
+    { id: 'KSA10', name: 'Ziyad Aljohani', country: 'Saudi Arabia' },
+    { id: 'KSA11', name: 'Abdullah Alkhaibari', country: 'Saudi Arabia' },
+    { id: 'KAS12', name: 'Nasser Aldawsari', country: 'Saudi Arabia' },
+    { id: 'KSA13', name: 'Team Photo - Saudi Arabia', country: 'Saudi Arabia' },
+    { id: 'KSA14', name: 'Saleh Abu Alshamat', country: 'Saudi Arabia' },
+    { id: 'KSA15', name: 'Marwan Alsahafi', country: 'Saudi Arabia' },
+    { id: 'KSA16', name: 'Salem Aldawsari', country: 'Saudi Arabia' },
+    { id: 'KSA17', name: 'Abdulrahman Al-Aboud', country: 'Saudi Arabia' },
+    { id: 'KSA18', name: 'Feras Akbrikan', country: 'Saudi Arabia' },
+    { id: 'KSA19', name: 'Saleh Alshehri', country: 'Saudi Arabia' },
+    { id: 'KSA20', name: 'Abdullah Al-Hamdan', country: 'Saudi Arabia' },
+    { id: 'URU1', name: 'Team Logo - Uruguay', country: 'Uruguay', type: 'foil' },
+    { id: 'URU2', name: 'Sergio Rochet', country: 'Uruguay' },
+    { id: 'URU3', name: 'Santiago Mele', country: 'Uruguay' },
+    { id: 'URU4', name: 'Ronald Araujo', country: 'Uruguay' },
+    { id: 'URU5', name: 'José María Giménez', country: 'Uruguay' },
+    { id: 'URU6', name: 'Sebastian Caceres', country: 'Uruguay' },
+    { id: 'URU7', name: 'Mathias Olivera', country: 'Uruguay' },
+    { id: 'URU8', name: 'Guillermo Varela', country: 'Uruguay' },
+    { id: 'URU9', name: 'Nahitan Nandez', country: 'Uruguay' },
+    { id: 'URU10', name: 'Federico Valverde', country: 'Uruguay' },
+    { id: 'URU11', name: 'Giorgian De Arrascaeta', country: 'Uruguay' },
+    { id: 'URU12', name: 'Rodrigo Bentancur', country: 'Uruguay' },
+    { id: 'URU13', name: 'Team Photo - Uruguay', country: 'Uruguay' },
+    { id: 'URU14', name: 'Manuel Ugarte', country: 'Uruguay' },
+    { id: 'URU15', name: 'Nicolás de la Cruz', country: 'Uruguay' },
+    { id: 'URU16', name: 'Maxi Araujo', country: 'Uruguay' },
+    { id: 'URU17', name: 'Darwin Núñez', country: 'Uruguay' },
+    { id: 'URU18', name: 'Federico Viñas', country: 'Uruguay' },
+    { id: 'URU19', name: 'Rodrigo Aguirre', country: 'Uruguay' },
+    { id: 'URU20', name: 'Facundo Pellistri', country: 'Uruguay' },
+    { id: 'FRA1', name: 'Team Logo - France', country: 'France', type: 'foil' },
+    { id: 'FRA2', name: 'Mike Maignan', country: 'France' },
+    { id: 'FRA3', name: 'Theo Hernandez', country: 'France' },
+    { id: 'FRA4', name: 'William Saliba', country: 'France' },
+    { id: 'FRA5', name: 'Jules Kounde', country: 'France' },
+    { id: 'FRA6', name: 'Ibrahima Konate', country: 'France' },
+    { id: 'FRA7', name: 'Dayot Upamecano', country: 'France' },
+    { id: 'FRA8', name: 'Lucas Digne', country: 'France' },
+    { id: 'FRA9', name: 'Aurélien Tchouaméni', country: 'France' },
+    { id: 'FRA10', name: 'Eduardo Camavinga', country: 'France' },
+    { id: 'FRA11', name: 'Manu Kone', country: 'France' },
+    { id: 'FRA12', name: 'Adrien Rabiot', country: 'France' },
+    { id: 'FRA13', name: 'Team Photo - France', country: 'France' },
+    { id: 'FRA14', name: 'Michael Olise', country: 'France' },
+    { id: 'FRA15', name: 'Ousmane Dembele', country: 'France' },
+    { id: 'FRA16', name: 'Bradley Barcola', country: 'France' },
+    { id: 'FRA17', name: 'Désiré Doué', country: 'France' },
+    { id: 'FRA18', name: 'Kingsley Coman', country: 'France' },
+    { id: 'FRA19', name: 'Hugo Ekitike', country: 'France' },
+    { id: 'FRA20', name: 'Kylian Mbappe', country: 'France' },
+    { id: 'SEN1', name: 'Team Logo - Senegal', country: 'Senegal', type: 'foil' },
+    { id: 'SEN2', name: 'Edouard Mendy', country: 'Senegal' },
+    { id: 'SEN3', name: 'Yehvann Diouf', country: 'Senegal' },
+    { id: 'SEN4', name: 'Moussa Niakhaté', country: 'Senegal' },
+    { id: 'SEN5', name: 'Abdoulaye Seck', country: 'Senegal' },
+    { id: 'SEN6', name: 'Ismail Jakobs', country: 'Senegal' },
+    { id: 'SEN7', name: 'El Hadji Malick Diouf', country: 'Senegal' },
+    { id: 'SEN8', name: 'Kalidou Koulibaly', country: 'Senegal' },
+    { id: 'SEN9', name: 'Idrissa Gana Gueye', country: 'Senegal' },
+    { id: 'SEN10', name: 'Pape Matar Sarr', country: 'Senegal' },
+    { id: 'SEN11', name: 'Pape Gueye', country: 'Senegal' },
+    { id: 'SEN12', name: 'Habib Diarra', country: 'Senegal' },
+    { id: 'SEN13', name: 'Team Photo - Senegal', country: 'Senegal' },
+    { id: 'SEN14', name: 'Lamine Camara', country: 'Senegal' },
+    { id: 'SEN15', name: 'Sadio Mane', country: 'Senegal' },
+    { id: 'SEN16', name: 'Ismaïla Sarr', country: 'Senegal' },
+    { id: 'SEN17', name: 'Boulaye Dia', country: 'Senegal' },
+    { id: 'SEN18', name: 'Iliman Ndiaye', country: 'Senegal' },
+    { id: 'SEN19', name: 'Nicolas Jackson', country: 'Senegal' },
+    { id: 'SEN20', name: 'Krepin Diatta', country: 'Senegal' },
+    { id: 'IRQ1', name: 'Team Logo - Iraq', country: 'Iraq', type: 'foil' },
+    { id: 'IRQ2', name: 'Jalal Hassan', country: 'Iraq' },
+    { id: 'IRQ3', name: 'Rebin Sulaka', country: 'Iraq' },
+    { id: 'IRQ4', name: 'Hussein Ali', country: 'Iraq' },
+    { id: 'IRQ5', name: 'Akam Hashem', country: 'Iraq' },
+    { id: 'IRQ6', name: 'Merchas Doski', country: 'Iraq' },
+    { id: 'IRQ7', name: 'Zaid Tahseen', country: 'Iraq' },
+    { id: 'IRQ8', name: 'Manaf Younis', country: 'Iraq' },
+    { id: 'IRQ9', name: 'Zidane Iqbal', country: 'Iraq' },
+    { id: 'IRQ10', name: 'Amir Al-Ammari', country: 'Iraq' },
+    { id: 'IRQ11', name: 'Ibrahim Bavesh', country: 'Iraq' },
+    { id: 'IRQ12', name: 'Ali Jasim', country: 'Iraq' },
+    { id: 'IRQ13', name: 'Team Photo - Iraq', country: 'Iraq' },
+    { id: 'IRQ14', name: 'Youssef Amyn', country: 'Iraq' },
+    { id: 'IRQ15', name: 'Aimar Sher', country: 'Iraq' },
+    { id: 'IRQ16', name: 'Marko Farji', country: 'Iraq' },
+    { id: 'IRQ17', name: 'Osama Rashid', country: 'Iraq' },
+    { id: 'IRQ18', name: 'Ali Al-Hamadi', country: 'Iraq' },
+    { id: 'IRQ19', name: 'Aymen Hussein', country: 'Iraq' },
+    { id: 'IRQ20', name: 'Mohanad Ali', country: 'Iraq' },
+    { id: 'NOR1', name: 'Team Logo - Norway', country: 'Norway', type: 'foil' },
+    { id: 'NOR2', name: 'Orjan Nyland', country: 'Norway' },
+    { id: 'NOR3', name: 'Julian Ryerson', country: 'Norway' },
+    { id: 'NOR4', name: 'Leo Ostigård', country: 'Norway' },
+    { id: 'NOR5', name: 'Kristoffer Vassbakk Ajer', country: 'Norway' },
+    { id: 'NOR6', name: 'Marcus Holmgren Pedersen', country: 'Norway' },
+    { id: 'NOR7', name: 'David Møller Wolfe', country: 'Norway' },
+    { id: 'NOR8', name: 'Torbjørn Heggem', country: 'Norway' },
+    { id: 'NOR9', name: 'Morten Thorsby', country: 'Norway' },
+    { id: 'NOR10', name: 'Martin Ødegaard', country: 'Norway' },
+    { id: 'NOR11', name: 'Sander Berge', country: 'Norway' },
+    { id: 'NOR12', name: 'Andreas Schjelderup', country: 'Norway' },
+    { id: 'NOR13', name: 'Team Photo - Norway', country: 'Norway' },
+    { id: 'NOR14', name: 'Patrick Berg', country: 'Norway' },
+    { id: 'NOR15', name: 'Erling Haaland', country: 'Norway' },
+    { id: 'NOR16', name: 'Alexander Sørloth', country: 'Norway' },
+    { id: 'NOR17', name: 'Aron Dønnum', country: 'Norway' },
+    { id: 'NOR18', name: 'Jorgen Strand Larsen', country: 'Norway' },
+    { id: 'NOR19', name: 'Antonio Nusa', country: 'Norway' },
+    { id: 'NOR20', name: 'Oscar Bobb', country: 'Norway' },
+    { id: 'ARG1', name: 'Team Logo - Argentina', country: 'Argentina', type: 'foil' },
+    { id: 'ARG2', name: 'Emiliano Martinez', country: 'Argentina' },
+    { id: 'ARG3', name: 'Nahuel Molina', country: 'Argentina' },
+    { id: 'ARG4', name: 'Cristian Romero', country: 'Argentina' },
+    { id: 'ARG5', name: 'Nicolas Otamendi', country: 'Argentina' },
+    { id: 'ARG6', name: 'Nicolas Tagliafico', country: 'Argentina' },
+    { id: 'ARG7', name: 'Leonardo Balerdi', country: 'Argentina' },
+    { id: 'ARG8', name: 'Enzo Fernandez', country: 'Argentina' },
+    { id: 'ARG9', name: 'Alexis Mac Allister', country: 'Argentina' },
+    { id: 'ARG10', name: 'Rodrigo De Paul', country: 'Argentina' },
+    { id: 'ARG11', name: 'Exequiel Palacios', country: 'Argentina' },
+    { id: 'ARG12', name: 'Leandro Paredes', country: 'Argentina' },
+    { id: 'ARG13', name: 'Team Photo - Argentina', country: 'Argentina' },
+    { id: 'ARG14', name: 'Nico Paz', country: 'Argentina' },
+    { id: 'ARG15', name: 'Franco Mastantuono', country: 'Argentina' },
+    { id: 'ARG16', name: 'Nico Gonzalez', country: 'Argentina' },
+    { id: 'ARG17', name: 'Lionel Messi', country: 'Argentina' },
+    { id: 'ARG18', name: 'Lautaro Martinez', country: 'Argentina' },
+    { id: 'ARG19', name: 'Julian Alvarez', country: 'Argentina' },
+    { id: 'ARG20', name: 'Giuliano Simeone', country: 'Argentina' },
+    { id: 'ALG1', name: 'Team Logo - Algeria', country: 'Algeria', type: 'foil' },
+    { id: 'ALG2', name: 'Alexis Guendouz', country: 'Algeria' },
+    { id: 'ALG3', name: 'Ramy Bensebaini', country: 'Algeria' },
+    { id: 'ALG4', name: 'Youcef Atal', country: 'Algeria' },
+    { id: 'ALG5', name: 'Rayan Aït-Nouri', country: 'Algeria' },
+    { id: 'ALG6', name: 'Mohamed Amine Tougai', country: 'Algeria' },
+    { id: 'ALG7', name: 'Aïssa Mandi', country: 'Algeria' },
+    { id: 'ALG8', name: 'Ismael Bennacer', country: 'Algeria' },
+    { id: 'ALG9', name: 'Houssem Aquar', country: 'Algeria' },
+    { id: 'ALG10', name: 'Hicham Boudaoui', country: 'Algeria' },
+    { id: 'ALG11', name: 'Ramiz Zerrouki', country: 'Algeria' },
+    { id: 'ALG12', name: 'Nabil Bentalab', country: 'Algeria' },
+    { id: 'ALG13', name: 'Team Photo - Algeria', country: 'Algeria' },
+    { id: 'ALG14', name: 'Farés Chaibi', country: 'Algeria' },
+    { id: 'ALG15', name: 'Riyad Mahrez', country: 'Algeria' },
+    { id: 'ALG16', name: 'Said Benrahma', country: 'Algeria' },
+    { id: 'ALG17', name: 'Anis Hadj Moussa', country: 'Algeria' },
+    { id: 'ALG18', name: 'Amine Gouiri', country: 'Algeria' },
+    { id: 'ALG19', name: 'Baghdad Bounedjah', country: 'Algeria' },
+    { id: 'ALG20', name: 'Mohammed Amoura', country: 'Algeria' },
+    { id: 'AUT1', name: 'Team Logo - Austria', country: 'Austria', type: 'foil' },
+    { id: 'AUT2', name: 'Alexander Schlager', country: 'Austria' },
+    { id: 'AUT3', name: 'Patrick Pentz', country: 'Austria' },
+    { id: 'AUT4', name: 'David Alaba', country: 'Austria' },
+    { id: 'AUT5', name: 'Kevin Danso', country: 'Austria' },
+    { id: 'AUT6', name: 'Philipp Lienhart', country: 'Austria' },
+    { id: 'AUT7', name: 'Stefan Posch', country: 'Austria' },
+    { id: 'AUT8', name: 'Phillipp Mwene', country: 'Austria' },
+    { id: 'AUT9', name: 'Alexander Prass', country: 'Austria' },
+    { id: 'AUT10', name: 'Xaver Schlager', country: 'Austria' },
+    { id: 'AUT11', name: 'Marcel Sabitzer', country: 'Austria' },
+    { id: 'AUT12', name: 'Konrad Laimer', country: 'Austria' },
+    { id: 'AUT13', name: 'Team Photo - Austria', country: 'Austria' },
+    { id: 'AUT14', name: 'Florian Grillitsch', country: 'Austria' },
+    { id: 'AUT15', name: 'Nicolas Seiwald', country: 'Austria' },
+    { id: 'AUT16', name: 'Romano Schmid', country: 'Austria' },
+    { id: 'AUT17', name: 'Patrick Wimmer', country: 'Austria' },
+    { id: 'AUT18', name: 'Christoph Baumgartner', country: 'Austria' },
+    { id: 'AUT19', name: 'Michael Gregoritsch', country: 'Austria' },
+    { id: 'AUT20', name: 'Marko Arnautović', country: 'Austria' },
+    { id: 'JOR1', name: 'Team Logo - Jordan', country: 'Jordan', type: 'foil' },
+    { id: 'JOR2', name: 'Yazeed Abulaila', country: 'Jordan' },
+    { id: 'JOR3', name: 'Ihsan Haddad', country: 'Jordan' },
+    { id: 'JOR4', name: 'Mohammad Abu Hashish', country: 'Jordan' },
+    { id: 'JOR5', name: 'Yazan Al-Arab', country: 'Jordan' },
+    { id: 'JOR6', name: 'Abdallah Nasib', country: 'Jordan' },
+    { id: 'JOR7', name: 'Saleem Obaid', country: 'Jordan' },
+    { id: 'JOR8', name: 'Mohammad Abualnadi', country: 'Jordan' },
+    { id: 'JOR9', name: 'Ibrahim Saadeh', country: 'Jordan' },
+    { id: 'JOR10', name: 'Nizar Al-Rashdan', country: 'Jordan' },
+    { id: 'JOR11', name: 'Noor Al-Rawabdeh', country: 'Jordan' },
+    { id: 'JOR12', name: 'Mohannad Abu Taha', country: 'Jordan' },
+    { id: 'JOR13', name: 'Team Photo - Jordan', country: 'Jordan' },
+    { id: 'JOR14', name: 'Amer Jamous', country: 'Jordan' },
+    { id: 'JOR15', name: 'Musa Al-Taamari', country: 'Jordan' },
+    { id: 'JOR16', name: 'Yazan Al-Naimat', country: 'Jordan' },
+    { id: 'JOR17', name: 'Mahmoud Al-Mardi', country: 'Jordan' },
+    { id: 'JOR18', name: 'Ali Olwan', country: 'Jordan' },
+    { id: 'JOR19', name: 'Mohammad Abu Zrayq', country: 'Jordan' },
+    { id: 'JOR20', name: 'Ibrahim Sabra', country: 'Jordan' },
+    { id: 'POR1', name: 'Team Logo - Portugal', country: 'Portugal', type: 'foil' },
+    { id: 'POR2', name: 'Diogo Costa', country: 'Portugal' },
+    { id: 'POR3', name: 'Jose Sa', country: 'Portugal' },
+    { id: 'POR4', name: 'Ruben Dias', country: 'Portugal' },
+    { id: 'POR5', name: 'João Cancelo', country: 'Portugal' },
+    { id: 'POR6', name: 'Diogo Dalot', country: 'Portugal' },
+    { id: 'POR7', name: 'Nuno Mendes', country: 'Portugal' },
+    { id: 'POR8', name: 'Gonçalo Inácio', country: 'Portugal' },
+    { id: 'POR9', name: 'Bernardo Silva', country: 'Portugal' },
+    { id: 'POR10', name: 'Bruno Fernandes', country: 'Portugal' },
+    { id: 'POR11', name: 'Ruben Neves', country: 'Portugal' },
+    { id: 'POR12', name: 'Vitinha', country: 'Portugal' },
+    { id: 'POR13', name: 'Team Photo - Portugal', country: 'Portugal' },
+    { id: 'POR14', name: 'João Neves', country: 'Portugal' },
+    { id: 'POR15', name: 'Cristiano Ronaldo', country: 'Portugal' },
+    { id: 'POR16', name: 'Francisco Trincao', country: 'Portugal' },
+    { id: 'POR17', name: 'João Felix', country: 'Portugal' },
+    { id: 'POR18', name: 'Gonçalo Ramos', country: 'Portugal' },
+    { id: 'POR19', name: 'Pedro Neto', country: 'Portugal' },
+    { id: 'POR20', name: 'Rafael Leão', country: 'Portugal' },
+    { id: 'COD1', name: 'Team Logo - Congo DR', country: 'Congo DR', type: 'foil' },
+    { id: 'COD2', name: 'Lionel Mpasi', country: 'Congo DR' },
+    { id: 'COD3', name: 'Aaron Wan-Bissaka', country: 'Congo DR' },
+    { id: 'COD4', name: 'Axel Tuanzebe', country: 'Congo DR' },
+    { id: 'COD5', name: 'Arthur Masuaku', country: 'Congo DR' },
+    { id: 'COD6', name: 'Chancel Mbemba', country: 'Congo DR' },
+    { id: 'COD7', name: 'Joris Kayembe', country: 'Congo DR' },
+    { id: 'COD8', name: 'Charles Pickel', country: 'Congo DR' },
+    { id: 'COD9', name: 'Ngal\'ayel Mukau', country: 'Congo DR' },
+    { id: 'COD10', name: 'Edo Kayembe', country: 'Congo DR' },
+    { id: 'COD11', name: 'Samuel Moutoussamy', country: 'Congo DR' },
+    { id: 'COD12', name: 'Noah Sadiki', country: 'Congo DR' },
+    { id: 'COD13', name: 'Team Photo - Congo DR', country: 'Congo DR' },
+    { id: 'COD14', name: 'Théo Bongonda', country: 'Congo DR' },
+    { id: 'COD15', name: 'Meschak Elia', country: 'Congo DR' },
+    { id: 'COD16', name: 'Yoane Wissa', country: 'Congo DR' },
+    { id: 'COD17', name: 'Brian Cipenga', country: 'Congo DR' },
+    { id: 'COD18', name: 'Fiston Mayele', country: 'Congo DR' },
+    { id: 'COD19', name: 'Cédric Bakambu', country: 'Congo DR' },
+    { id: 'COD20', name: 'Nathanaël Mbuku', country: 'Congo DR' },
+    { id: 'UZB1', name: 'Team Logo - Uzbekistan', country: 'Uzbekistan', type: 'foil' },
+    { id: 'UZB2', name: 'Utkir Yusupov', country: 'Uzbekistan' },
+    { id: 'UZB3', name: 'Farrukh Savfiev', country: 'Uzbekistan' },
+    { id: 'UZB4', name: 'Sherzod Nasrullaev', country: 'Uzbekistan' },
+    { id: 'UZB5', name: 'Umar Eshmurodov', country: 'Uzbekistan' },
+    { id: 'UZB6', name: 'Husniddin Aliqulov', country: 'Uzbekistan' },
+    { id: 'UZB7', name: 'Rustamjon Ashurmatov', country: 'Uzbekistan' },
+    { id: 'UZB8', name: 'Khojiakbar Alijonov', country: 'Uzbekistan' },
+    { id: 'UZB9', name: 'Abdukodir Khusanov', country: 'Uzbekistan' },
+    { id: 'UZB10', name: 'Odiljon Hamrobekov', country: 'Uzbekistan' },
+    { id: 'UZB11', name: 'Otabek Shukurov', country: 'Uzbekistan' },
+    { id: 'UZB12', name: 'Jamshid Iskanderov', country: 'Uzbekistan' },
+    { id: 'UZB13', name: 'Team Photo - Uzbekistan', country: 'Uzbekistan' },
+    { id: 'UZB14', name: 'Azizbek Turgunboev', country: 'Uzbekistan' },
+    { id: 'UZB15', name: 'Khojimat Erkinov', country: 'Uzbekistan' },
+    { id: 'UZB16', name: 'Eldor Shomurodov', country: 'Uzbekistan' },
+    { id: 'UZB17', name: 'Oston Urunov', country: 'Uzbekistan' },
+    { id: 'UZB18', name: 'Jaloliddin Masharipov', country: 'Uzbekistan' },
+    { id: 'UZB19', name: 'Igor Sergeev', country: 'Uzbekistan' },
+    { id: 'UZB20', name: 'Abbosbek Fayzullaev', country: 'Uzbekistan' },
+    { id: 'COL1', name: 'Team Logo - Colombia', country: 'Colombia', type: 'foil' },
+    { id: 'COL2', name: 'Camilo Vargas', country: 'Colombia' },
+    { id: 'COL3', name: 'David Ospina', country: 'Colombia' },
+    { id: 'COL4', name: 'Dávinson Sánchez', country: 'Colombia' },
+    { id: 'COL5', name: 'Yerry Mina', country: 'Colombia' },
+    { id: 'COL6', name: 'Daniel Munoz', country: 'Colombia' },
+    { id: 'COL7', name: 'Johan Mojica', country: 'Colombia' },
+    { id: 'COL8', name: 'Jhon Lucumí', country: 'Colombia' },
+    { id: 'COL9', name: 'Santiago Arias', country: 'Colombia' },
+    { id: 'COL10', name: 'Jefferson Lerma', country: 'Colombia' },
+    { id: 'COL11', name: 'Kevin Castaño', country: 'Colombia' },
+    { id: 'COL12', name: 'Richard Rios', country: 'Colombia' },
+    { id: 'COL13', name: 'Team Photo - Colombia', country: 'Colombia' },
+    { id: 'COL14', name: 'James Rodriguez', country: 'Colombia' },
+    { id: 'COL15', name: 'Juan Fernando Quintero', country: 'Colombia' },
+    { id: 'COL16', name: 'Jorge Carrascal', country: 'Colombia' },
+    { id: 'COL17', name: 'Jon Arias', country: 'Colombia' },
+    { id: 'COL18', name: 'Jhon Cordova', country: 'Colombia' },
+    { id: 'COL19', name: 'Luis Suarez', country: 'Colombia' },
+    { id: 'COL20', name: 'Luis Diaz', country: 'Colombia' },
+    { id: 'ENG1', name: 'Team Logo - England', country: 'England', type: 'foil' },
+    { id: 'ENG2', name: 'Jordan Pickford', country: 'England' },
+    { id: 'ENG3', name: 'John Stones', country: 'England' },
+    { id: 'ENG4', name: 'Marc Guéhi', country: 'England' },
+    { id: 'ENG5', name: 'Ezri Konsa', country: 'England' },
+    { id: 'ENG6', name: 'Trent Alexander-Arnold', country: 'England' },
+    { id: 'ENG7', name: 'Reece James', country: 'England' },
+    { id: 'ENG8', name: 'Dan Burn', country: 'England' },
+    { id: 'ENG9', name: 'Jordan Henderson', country: 'England' },
+    { id: 'ENG10', name: 'Declan Rice', country: 'England' },
+    { id: 'ENG11', name: 'Jude Bellingham', country: 'England' },
+    { id: 'ENG12', name: 'Cole Palmer', country: 'England' },
+    { id: 'ENG13', name: 'Team Photo - England', country: 'England' },
+    { id: 'ENG14', name: 'Morgan Rogers', country: 'England' },
+    { id: 'ENG15', name: 'Anthony Gordon', country: 'England' },
+    { id: 'ENG16', name: 'Phil Foden', country: 'England' },
+    { id: 'ENG17', name: 'Bukayo Saka', country: 'England' },
+    { id: 'ENG18', name: 'Harry Kane', country: 'England' },
+    { id: 'ENG19', name: 'Marcus Rashford', country: 'England' },
+    { id: 'ENG20', name: 'Ollie Watkins', country: 'England' },
+    { id: 'CRO1', name: 'Team Logo - Croatia', country: 'Croatia', type: 'foil' },
+    { id: 'CRO2', name: 'Dominik Livaković', country: 'Croatia' },
+    { id: 'CRO3', name: 'Duje Caleta-Car', country: 'Croatia' },
+    { id: 'CRO4', name: 'Josko Gvardiol', country: 'Croatia' },
+    { id: 'CRO5', name: 'Josip Stanišić', country: 'Croatia' },
+    { id: 'CRO6', name: 'Luka Vušković', country: 'Croatia' },
+    { id: 'CRO7', name: 'Josip Sutalo', country: 'Croatia' },
+    { id: 'CRO8', name: 'Kristijan Jakic', country: 'Croatia' },
+    { id: 'CRO9', name: 'Luka Modrić', country: 'Croatia' },
+    { id: 'CRO10', name: 'Mateo Kovacic', country: 'Croatia' },
+    { id: 'CRO11', name: 'Martin Baturina', country: 'Croatia' },
+    { id: 'CRO12', name: 'Lovro Majer', country: 'Croatia' },
+    { id: 'CRO13', name: 'Team Photo - Croatia', country: 'Croatia' },
+    { id: 'CRO14', name: 'Mario Pasalic', country: 'Croatia' },
+    { id: 'CRO15', name: 'Petar Sucic', country: 'Croatia' },
+    { id: 'CRO16', name: 'Ivan Perišić', country: 'Croatia' },
+    { id: 'CRO17', name: 'Marco Pasalic', country: 'Croatia' },
+    { id: 'CRO18', name: 'Ante Budimir', country: 'Croatia' },
+    { id: 'CRO19', name: 'Andrej Kramarić', country: 'Croatia' },
+    { id: 'CRO20', name: 'Franjo Ivanovic', country: 'Croatia' },
+    { id: 'GHA1', name: 'Team Logo - Ghana', country: 'Ghana', type: 'foil' },
+    { id: 'GHA2', name: 'Lawrence Ati Zigi', country: 'Ghana' },
+    { id: 'GHA3', name: 'Tariq Lamptey', country: 'Ghana' },
+    { id: 'GHA4', name: 'Mohammed Salisu', country: 'Ghana' },
+    { id: 'GHA5', name: 'Alidu Seidu', country: 'Ghana' },
+    { id: 'GHA6', name: 'Alexander Djiku', country: 'Ghana' },
+    { id: 'GHA7', name: 'Gideon Mensah', country: 'Ghana' },
+    { id: 'GHA8', name: 'Caleb Yirenkyi', country: 'Ghana' },
+    { id: 'GHA9', name: 'Abdul Issahaku Fatawu', country: 'Ghana' },
+    { id: 'GHA10', name: 'Thomas Partey', country: 'Ghana' },
+    { id: 'GHA11', name: 'Salis Abdul Samed', country: 'Ghana' },
+    { id: 'GHA12', name: 'Kamaldeen Sulemana', country: 'Ghana' },
+    { id: 'GHA13', name: 'Team Photo - Ghana', country: 'Ghana' },
+    { id: 'GHA14', name: 'Mohammed Kudus', country: 'Ghana' },
+    { id: 'GHA15', name: 'Inaki Williams', country: 'Ghana' },
+    { id: 'GHA16', name: 'Jordan Ayew', country: 'Ghana' },
+    { id: 'GHA17', name: 'Andrew Ayew', country: 'Ghana' },
+    { id: 'GHA18', name: 'Joseph Paintsil', country: 'Ghana' },
+    { id: 'GHA19', name: 'Osman Bukari', country: 'Ghana' },
+    { id: 'GHA20', name: 'Antoine Semenyo', country: 'Ghana' },
+    { id: 'PAN1', name: 'Team Logo - Panama', country: 'Panama', type: 'foil' },
+    { id: 'PAN2', name: 'Orlando Mosquera', country: 'Panama' },
+    { id: 'PAN3', name: 'Luis Mejia', country: 'Panama' },
+    { id: 'PAN4', name: 'Fidel Escobar', country: 'Panama' },
+    { id: 'PAN5', name: 'Andres Andrade', country: 'Panama' },
+    { id: 'PAN6', name: 'Michael Amir Murillo', country: 'Panama' },
+    { id: 'PAN7', name: 'Eric Davis', country: 'Panama' },
+    { id: 'PAN8', name: 'Jose Cordoba', country: 'Panama' },
+    { id: 'PAN9', name: 'Cesar Blackman', country: 'Panama' },
+    { id: 'PAN10', name: 'Cristian Martinez', country: 'Panama' },
+    { id: 'PAN11', name: 'Aníbal Godoy', country: 'Panama' },
+    { id: 'PAN12', name: 'Adalberto Carrasquilla', country: 'Panama' },
+    { id: 'PAN13', name: 'Team Photo - Panama', country: 'Panama' },
+    { id: 'PAN14', name: 'Édgar Bárcenas', country: 'Panama' },
+    { id: 'PAN15', name: 'Carlos Harvey', country: 'Panama' },
+    { id: 'PAN16', name: 'Ismael Díaz', country: 'Panama' },
+    { id: 'PAN17', name: 'Jose Fajardo', country: 'Panama' },
+    { id: 'PAN18', name: 'Cecilio Waterman', country: 'Panama' },
+    { id: 'PAN19', name: 'Jose Luiz Rodriguez', country: 'Panama' },
+    { id: 'PAN20', name: 'Alberto Quintero', country: 'Panama' }
+  ];
+
+  const [owned, setOwned] = useState({});
+  const [loaded, setLoaded] = useState(false);
+  const [saveStatus, setSaveStatus] = useState('saved');
+
+  const [filter, setFilter] = useState('all');
+
+  // Storage helpers: try window.storage (Claude), fall back to localStorage (browsers)
+  const storageGet = async () => {
+    try {
+      if (typeof window !== 'undefined' && window.storage && window.storage.get) {
+        const result = await window.storage.get('wc2026_owned');
+        return result && result.value ? result.value : null;
+      }
+    } catch (e) { /* fall through */ }
+    try {
+      return localStorage.getItem('wc2026_owned');
+    } catch (e) {
+      return null;
+    }
+  };
+
+  const storageSet = async (value) => {
+    let ok = false;
+    try {
+      if (typeof window !== 'undefined' && window.storage && window.storage.set) {
+        await window.storage.set('wc2026_owned', value);
+        ok = true;
+      }
+    } catch (e) { /* fall through */ }
+    try {
+      localStorage.setItem('wc2026_owned', value);
+      ok = true;
+    } catch (e) { /* ignore */ }
+    return ok;
+  };
+
+  // Load saved collection on startup
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const saved = await storageGet();
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            setOwned(parsed);
+          }
+        }
+      } catch (e) {
+        // No saved data yet, start fresh
+      }
+      setLoaded(true);
+    };
+    load();
+  }, []);
+
+  // Auto-save whenever collection changes (after initial load)
+  useEffect(() => {
+    if (!loaded) return;
+    setSaveStatus('saving');
+    const save = async () => {
+      const ok = await storageSet(JSON.stringify(owned));
+      setSaveStatus(ok ? 'saved' : 'error');
+    };
+    save();
+  }, [owned, loaded]);
+
+  const handleSave = async () => {
+    setSaveStatus('saving');
+    const ok = await storageSet(JSON.stringify(owned));
+    setSaveStatus(ok ? 'saved' : 'error');
+  };
+
+  const handleExport = () => {
+    const data = JSON.stringify(owned, null, 2);
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    const date = new Date().toISOString().split('T')[0];
+    link.href = url;
+    link.download = `wc2026-collection-${date}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
+  const handleImport = (event) => {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          setOwned(parsed);
+          alert('Collection loaded successfully!');
+        } else {
+          alert('That file does not look like a valid collection.');
+        }
+      } catch (err) {
+        alert('Could not read that file. Make sure it is a collection file you exported.');
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+  };
+
+  const countries = useMemo(() => {
+    const unique = [...new Set(stickers.map(s => s.country))].sort();
+    return unique;
+  }, []);
+
+  const filtered = useMemo(() => {
+    if (filter === 'all') return stickers;
+    return stickers.filter(s => s.country === filter);
+  }, [filter, stickers]);
+
+  const owned_filtered = filtered.filter(s => owned[s.id] && owned[s.id] > 0);
+  const missing_filtered = filtered.filter(s => !owned[s.id] || owned[s.id] === 0);
+
+  const total_owned = Object.values(owned).reduce((sum, count) => sum + count, 0);
+  const total_missing = stickers.length - Object.keys(owned).filter(id => owned[id] > 0).length;
+
+  const toggleSticker = (id) => {
+    const newOwned = { ...owned };
+    if (newOwned[id]) {
+      delete newOwned[id];
+    } else {
+      newOwned[id] = 1;
+    }
+    setOwned(newOwned);
+  };
+
+  const addDuplicate = (id) => {
+    const newOwned = { ...owned };
+    newOwned[id] = (newOwned[id] || 0) + 1;
+    setOwned(newOwned);
+  };
+
+  const handleReset = () => {
+    if (confirm('Clear entire collection? This cannot be undone.')) {
+      setOwned({});
+    }
+  };
+
+  if (!loaded) {
+    return (
+      <div style={{ background: 'linear-gradient(135deg, #87CEEB 0%, #B0E7FF 100%)', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif', color: '#0D4B5C' }}>
+        <div style={{ fontSize: '18px', fontWeight: '700' }}>Loading your collection...</div>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ background: 'linear-gradient(135deg, #87CEEB 0%, #B0E7FF 100%)', minHeight: '100vh', padding: '20px', fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif', color: '#0D4B5C' }}>
+      {/* Header */}
+      <div style={{ maxWidth: '1400px', margin: '0 auto 30px', textAlign: 'center' }}>
+        <h1 style={{ fontSize: '48px', fontWeight: '900', letterSpacing: '-1px', margin: '0 0 10px 0', color: '#34C759' }}>
+          FIFA WORLD CUP 2026
+        </h1>
+        <p style={{ fontSize: '18px', color: '#0D4B5C', margin: '0 0 30px 0', fontWeight: '500' }}>Panini Sticker Collection Tracker</p>
+
+        {/* Progress */}
+        <div style={{ background: 'rgba(255, 255, 255, 0.6)', borderRadius: '12px', padding: '24px', border: '1px solid rgba(52, 199, 89, 0.3)', marginBottom: '20px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px', marginBottom: '20px' }}>
+            <div>
+              <div style={{ fontSize: '32px', fontWeight: '900', color: '#34C759' }}>{total_owned}</div>
+              <div style={{ fontSize: '12px', color: '#0D4B5C', textTransform: 'uppercase', letterSpacing: '1px', marginTop: '5px' }}>Collected</div>
+            </div>
+            <div>
+              <div style={{ fontSize: '32px', fontWeight: '900', color: '#FF3B30' }}>{total_missing}</div>
+              <div style={{ fontSize: '12px', color: '#0D4B5C', textTransform: 'uppercase', letterSpacing: '1px', marginTop: '5px' }}>Missing</div>
+            </div>
+            <div>
+              <div style={{ fontSize: '32px', fontWeight: '900', color: '#0D4B5C' }}>{Math.round((total_owned / stickers.length) * 100)}%</div>
+              <div style={{ fontSize: '12px', color: '#0D4B5C', textTransform: 'uppercase', letterSpacing: '1px', marginTop: '5px' }}>Complete</div>
+            </div>
+          </div>
+          <div style={{ height: '6px', background: 'rgba(13, 75, 92, 0.2)', borderRadius: '3px', overflow: 'hidden' }}>
+            <div style={{ height: '100%', width: `${(total_owned / stickers.length) * 100}%`, background: 'linear-gradient(90deg, #34C759 0%, #FF3B30 100%)', transition: 'width 0.3s ease' }} />
+          </div>
+        </div>
+
+        {/* Country Filter */}
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', justifyContent: 'center', marginBottom: '20px' }}>
+          <button
+            onClick={() => setFilter('all')}
+            style={{
+              padding: '8px 14px',
+              borderRadius: '8px',
+              border: 'none',
+              fontSize: '13px',
+              fontWeight: '600',
+              cursor: 'pointer',
+              background: filter === 'all' ? '#34C759' : 'rgba(255, 255, 255, 0.5)',
+              color: filter === 'all' ? '#fff' : '#0D4B5C',
+              transition: 'all 0.2s'
+            }}
+          >
+            All Teams
+          </button>
+          {countries.map(country => {
+            const countryStickers = stickers.filter(s => s.country === country);
+            const countryOwned = countryStickers.reduce((sum, s) => sum + ((owned[s.id] || 0)), 0);
+            const countryMissing = countryStickers.length - countryOwned;
+            return (
+              <button
+                key={country}
+                onClick={() => setFilter(country)}
+                style={{
+                  padding: '8px 14px',
+                  borderRadius: '8px',
+                  border: 'none',
+                  fontSize: '13px',
+                  fontWeight: '600',
+                  cursor: 'pointer',
+                  background: filter === country ? '#34C759' : 'rgba(255, 255, 255, 0.5)',
+                  color: filter === country ? '#fff' : '#0D4B5C',
+                  transition: 'all 0.2s',
+                  maxWidth: '150px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  justifyContent: 'center',
+                  position: 'relative'
+                }}
+              >
+                <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{country}</span>
+                {countryMissing > 0 && (
+                  <span style={{
+                    background: '#FF3B30',
+                    color: '#fff',
+                    borderRadius: '50%',
+                    width: '20px',
+                    height: '20px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '11px',
+                    fontWeight: '900',
+                    flexShrink: 0
+                  }}>
+                    {countryMissing}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap' }}>
+          <button
+            onClick={handleSave}
+            style={{
+              padding: '12px 24px',
+              borderRadius: '8px',
+              border: 'none',
+              background: saveStatus === 'saved' ? '#34C759' : saveStatus === 'saving' ? '#FFB340' : '#FF3B30',
+              color: '#fff',
+              fontSize: '14px',
+              fontWeight: '700',
+              cursor: 'pointer',
+              transition: 'all 0.2s'
+            }}
+          >
+            {saveStatus === 'saved' ? '✓ Saved' : saveStatus === 'saving' ? 'Saving...' : '⚠ Save Now'}
+          </button>
+          <button
+            onClick={handleExport}
+            style={{
+              padding: '12px 24px',
+              borderRadius: '8px',
+              border: 'none',
+              background: '#1A73E8',
+              color: '#fff',
+              fontSize: '14px',
+              fontWeight: '700',
+              cursor: 'pointer',
+              transition: 'all 0.2s'
+            }}
+          >
+            ⬇ Download Collection
+          </button>
+          <label
+            style={{
+              padding: '12px 24px',
+              borderRadius: '8px',
+              border: 'none',
+              background: '#0D4B5C',
+              color: '#fff',
+              fontSize: '14px',
+              fontWeight: '700',
+              cursor: 'pointer',
+              transition: 'all 0.2s',
+              display: 'inline-block'
+            }}
+          >
+            ⬆ Load Collection
+            <input
+              type="file"
+              accept=".json,application/json"
+              onChange={handleImport}
+              style={{ display: 'none' }}
+            />
+          </label>
+          <button
+            onClick={handleReset}
+            style={{
+              padding: '10px 16px',
+              borderRadius: '8px',
+              border: '1px solid rgba(255, 59, 48, 0.5)',
+              background: 'rgba(255, 59, 48, 0.1)',
+              color: '#FF3B30',
+              fontSize: '13px',
+              fontWeight: '600',
+              cursor: 'pointer',
+              transition: 'all 0.2s'
+            }}
+          >
+            Reset Collection
+          </button>
+        </div>
+      </div>
+
+      {/* Two Column Layout */}
+      <div style={{ maxWidth: '1400px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px' }}>
+        {/* I Have */}
+        <div>
+          <div style={{ fontSize: '22px', fontWeight: '900', color: '#0D4B5C', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            ✓ I Have ({owned_filtered.length})
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(100px, 1fr))', gap: '10px' }}>
+            {owned_filtered.map(sticker => (
+              <div
+                key={sticker.id}
+                style={{
+                  background: 'linear-gradient(135deg, rgba(52, 199, 89, 0.2), rgba(135, 206, 235, 0.2))',
+                  border: '2px solid #34C759',
+                  borderRadius: '10px',
+                  padding: '12px',
+                  textAlign: 'center',
+                  transition: 'all 0.2s',
+                  boxShadow: '0 0 20px rgba(52, 199, 89, 0.3)',
+                  position: 'relative'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = 'translateY(-4px)';
+                  e.currentTarget.style.boxShadow = '0 8px 30px rgba(52, 199, 89, 0.5)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = '0 0 20px rgba(52, 199, 89, 0.3)';
+                }}
+              >
+                <div onClick={() => toggleSticker(sticker.id)} style={{ cursor: 'pointer' }}>
+                  <div style={{ fontSize: '10px', fontWeight: '900', color: '#0D4B5C', marginBottom: '4px' }}>{sticker.id}</div>
+                  <div style={{ fontSize: '11px', color: '#0D4B5C', lineHeight: '1.2', marginBottom: '8px' }}>{sticker.name}</div>
+                  {sticker.type === 'foil' && <div style={{ fontSize: '8px', color: '#34C759', marginBottom: '8px' }}>✨ FOIL</div>}
+                  {owned[sticker.id] > 1 && (
+                    <div style={{ fontSize: '18px', fontWeight: '900', color: '#FF3B30', marginBottom: '8px' }}>×{owned[sticker.id]}</div>
+                  )}
+                </div>
+                <button
+                  onClick={() => addDuplicate(sticker.id)}
+                  style={{
+                    width: '100%',
+                    padding: '6px 0',
+                    borderRadius: '6px',
+                    border: 'none',
+                    background: '#FF3B30',
+                    color: '#fff',
+                    fontSize: '12px',
+                    fontWeight: '700',
+                    cursor: 'pointer',
+                    transition: 'all 0.2s'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = '#E63429';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = '#FF3B30';
+                  }}
+                >
+                  +Duplicate
+                </button>
+              </div>
+            ))}
+          </div>
+          {owned_filtered.length === 0 && (
+            <div style={{ textAlign: 'center', padding: '40px 20px', color: '#0D4B5C' }}>
+              <div style={{ fontSize: '14px' }}>Start clicking stickers to build your collection</div>
+            </div>
+          )}
+        </div>
+
+        {/* Missing */}
+        <div>
+          <div style={{ fontSize: '22px', fontWeight: '900', color: '#0D4B5C', marginBottom: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            × Missing ({missing_filtered.length})
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(90px, 1fr))', gap: '10px' }}>
+            {missing_filtered.map(sticker => (
+              <div
+                key={sticker.id}
+                onClick={() => toggleSticker(sticker.id)}
+                style={{
+                  background: 'rgba(255, 255, 255, 0.4)',
+                  border: '2px dashed rgba(13, 75, 92, 0.3)',
+                  borderRadius: '10px',
+                  padding: '12px',
+                  cursor: 'pointer',
+                  textAlign: 'center',
+                  transition: 'all 0.2s',
+                  opacity: 0.7
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.transform = 'translateY(-4px)';
+                  e.currentTarget.style.opacity = '1';
+                  e.currentTarget.style.borderColor = 'rgba(52, 199, 89, 0.6)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.opacity = '0.7';
+                  e.currentTarget.style.borderColor = 'rgba(13, 75, 92, 0.3)';
+                }}
+              >
+                <div style={{ fontSize: '10px', fontWeight: '900', color: '#0D4B5C', marginBottom: '4px' }}>{sticker.id}</div>
+                <div style={{ fontSize: '11px', color: '#0D4B5C', lineHeight: '1.2' }}>{sticker.name}</div>
+                {sticker.type === 'foil' && <div style={{ fontSize: '8px', color: '#0D4B5C', marginTop: '4px' }}>✨ FOIL</div>}
+              </div>
+            ))}
+          </div>
+          {missing_filtered.length === 0 && (
+            <div style={{ textAlign: 'center', padding: '40px 20px', color: '#34C759' }}>
+              <div style={{ fontSize: '14px' }}>🎉 Complete!</div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<StickerTracker />);
+  </script>
+</body>
+</html>
